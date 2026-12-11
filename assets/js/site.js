@@ -78,7 +78,8 @@
     [["People", "Anggota", "メンバー"], "people.html", [
       [["Lab members", "Anggota lab", "研究室メンバー"], "people.html"],
       [["PI & publications", "Ketua & publikasi", "代表者・論文"], "pi.html"],
-      [["Alumni & theses", "Alumni & tesis", "修了生・論文"], "alumni.html"]
+      [["Alumni & theses", "Alumni & tesis", "修了生・論文"], "alumni.html"],
+      [["Alumni: update your info", "Alumni: perbarui data", "修了生：近況の更新"], "alumni-update.html"]
     ]],
     [["Projects", "Proyek", "研究課題"], "projects.html"],
     [["Join", "Bergabung", "参加"], "join.html", [
@@ -112,9 +113,9 @@
   foot.innerHTML = '<div class="wrap"><div class="cols"><div><a class="brand" href="index.html"><img src="assets/img/logo-etc.png" alt="" width="42" height="42"><span><b>ETC LAB</b><small>ENERGY &amp; THERMOCHEMISTRY · FTMD ITB</small></span></a>' +
     '<p style="margin-top:16px">' + T3("Refrigeration Engineering Laboratory, Labtek II Building", "Laboratorium Teknik Pendingin, Gedung Labtek II", "冷凍工学実験室（Labtek II棟）") + "<br>Faculty of Mechanical and Aerospace Engineering, ITB<br>Jl. Ganesha No. 10, Bandung 40132, Indonesia</p></div>" +
     "<div><h4>" + T3("Research", "Riset", "研究") + "</h4><ul>" + AREA_ORDER.map(function (k) { var a = E.areas[k]; return '<li><a href="' + a.page + '">' + T3(esc(a.name.en), esc(a.name.id), esc(a.name.ja)) + "</a></li>"; }).join("") + '<li><a href="facilities.html">' + T3("Facilities", "Fasilitas", "設備") + "</a></li></ul></div>" +
-    "<div><h4>" + T3("Lab", "Lab", "研究室") + '</h4><ul><li><a href="people.html">' + T3("Members", "Anggota", "メンバー") + '</a></li><li><a href="pi.html">' + T3("PI & publications", "Ketua & publikasi", "代表者・論文") + '</a></li><li><a href="alumni.html">' + T3("Alumni", "Alumni", "修了生") + '</a></li><li><a href="projects.html">' + T3("Research projects", "Proyek riset", "研究課題") + '</a></li><li><a href="news.html">' + T3("News & gallery", "Berita & galeri", "ニュース・写真") + "</a></li></ul></div>" +
+    "<div><h4>" + T3("Lab", "Lab", "研究室") + '</h4><ul><li><a href="people.html">' + T3("Members", "Anggota", "メンバー") + '</a></li><li><a href="pi.html">' + T3("PI & publications", "Ketua & publikasi", "代表者・論文") + '</a></li><li><a href="alumni.html">' + T3("Alumni", "Alumni", "修了生") + '</a></li><li><a href="alumni-update.html">' + T3("Alumni: update your info", "Alumni: perbarui data", "修了生：近況の更新") + '</a></li><li><a href="projects.html">' + T3("Research projects", "Proyek riset", "研究課題") + '</a></li><li><a href="news.html">' + T3("News & gallery", "Berita & galeri", "ニュース・写真") + "</a></li></ul></div>" +
     "<div><h4>" + T3("Connect", "Hubungi", "つながる") + '</h4><ul><li><a href="join.html">' + T3("Prospective students", "Calon mahasiswa", "入室希望の学生") + '</a></li><li><a href="collaborate.html">' + T3("Collaborate", "Kolaborasi", "共同研究") + '</a></li><li><a href="contact.html">' + T3("Contact & directions", "Kontak & lokasi", "連絡先・アクセス") + '</a></li><li><a href="' + esc(L.instagram) + '" target="_blank" rel="noopener">Instagram @etcitb</a></li><li><a href="https://ftmd-itb.id/dr-eng-ir-firman-bagja-juangsa-s-t-m-eng/" target="_blank" rel="noopener">FTMD ITB profile ↗</a></li></ul></div></div>' +
-    '<div class="bottom"><span>© ' + new Date().getFullYear() + ' ENERGY AND THERMOCHEMISTRY LABORATORY · FTMD ITB · <a href="assets/img/photo/CREDITS.txt" style="color:inherit">PHOTO CREDITS</a></span><span>THERMAL SCIENCE AND ENGINEERING RESEARCH GROUP</span></div></div>';
+    '<div class="bottom"><span>© ' + new Date().getFullYear() + ' Energy and Thermochemistry Laboratory, FTMD ITB · <a href="assets/img/photo/CREDITS.txt" style="color:inherit">Photo credits</a></span><span>Thermal Science and Engineering Research Group</span></div></div>';
   document.body.appendChild(foot);
   var topb = document.createElement("button"); topb.className = "to-top"; topb.setAttribute("aria-label", "Back to top"); topb.textContent = "↑";
   topb.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -125,33 +126,13 @@
   /* mobile menu: fill exactly the space below the header so every page is reachable */
   function fitNav() { if (!nav.classList.contains("open")) return; var hb = $(".site-head").getBoundingClientRect().bottom; nav.style.height = Math.max(200, window.innerHeight - hb) + "px"; }
   burger.addEventListener("click", fitNav); window.addEventListener("resize", fitNav);
-  /* realistic photo layers behind sections (topic-matched per page) */
-  (function () {
-    var P = "assets/img/photo/", R = "assets/img/research/";
-    var sets = {
-      "research-combustion": [P + "blue-flame.jpg", R + "flame-swirl-nh3.jpg", P + "thermal-plant.jpg", P + "gas-turbine.jpg", R + "engine-test-bench.jpg"],
-      "research-chemical-looping": [P + "capture-plant.jpg", R + "lab-experiment-room.jpg", P + "co2-capture.jpg"],
-      "research-ccus": [P + "co2-capture.jpg", P + "capture-plant.jpg", P + "thermal-plant.jpg"],
-      "research-power-systems": [P + "ccgt-plant.jpg", P + "cooling-towers.jpg", P + "gas-turbine.jpg", P + "thermal-plant.jpg"],
-      "facilities": [R + "lab-experiment-room.jpg", R + "engine-test-bench.jpg", P + "blue-flame.jpg"]
-    };
-    var def = [P + "thermal-plant.jpg", P + "gas-turbine.jpg", P + "blue-flame.jpg", P + "ccgt-plant.jpg", P + "co2-capture.jpg", P + "cooling-towers.jpg", P + "capture-plant.jpg"];
-    var page = (location.pathname.split("/").pop() || "index").replace(".html", "") || "index";
-    var list = sets[page] || def, k = page.length % list.length, n = 0;
-    $$("main .section.bp, main .section.white").forEach(function (s, i) {
-      if (s.querySelector("iframe, form") || (i % 2 && !s.classList.contains("bp"))) return;
-      var d = document.createElement("div"); d.className = "sec-photo " + (n % 2 ? "l" : "r"); d.setAttribute("aria-hidden", "true");
-      d.style.backgroundImage = "url('" + list[(k + n) % list.length] + "')"; s.insertBefore(d, s.firstChild); n++;
-    });
-  })();
-
   /* ---------- renderers ---------- */
   var R = {};
 
   R.areas = function (el) {
     el.innerHTML = AREA_ORDER.map(function (k, i) {
       var a = E.areas[k];
-      return '<a class="theme ' + k + ' reveal in" href="' + a.page + '"><div class="ph" style="background-image:url(\'' + a.img + '\')"><span class="no">0' + (i + 1) + " // " + k.toUpperCase() + '</span></div><div class="strip"></div><div class="body"><div class="focus">' + esc(tr(a.focus)) + "</div><h3>" + esc(tr(a.name)) + "</h3><p>" + esc(tr(a.short)) + '</p><span class="more">' + esc(u("explore")) + " →</span></div></a>";
+      return '<a class="theme ' + k + ' reveal in" href="' + a.page + '"><div class="ph" style="background-image:url(\'' + a.img + '\')"><span class="no">' + T3("Theme ", "Tema ", "テーマ") + (i + 1) + '</span></div><div class="strip"></div><div class="body"><div class="focus">' + esc(tr(a.focus)) + "</div><h3>" + esc(tr(a.name)) + "</h3><p>" + esc(tr(a.short)) + '</p><span class="more">' + esc(u("explore")) + "</span></div></a>";
     }).join("");
   };
 
@@ -190,6 +171,7 @@
 
   var labNames = [];
   (E.members || []).concat(E.alumni || []).forEach(function (m) { if (m.name.split(" ").length >= 2) labNames.push(m.name); });
+  Object.keys(E.alumniNow || {}).forEach(function (k) { (E.alumniNow[k].aka || []).forEach(function (n) { labNames.push(n); }); });
   labNames.sort(function (a, b) { return b.length - a.length; });
   var meNames = ["Firman Bagja Juangsa", "Firman B. Juangsa", "F.B. Juangsa"];
   function markAuthors(h) {
@@ -253,32 +235,98 @@
     el.innerHTML = '<div class="tablewrap"><table><thead><tr><th>' + esc(u("year")) + "</th><th>" + esc(u("title")) + "</th><th>" + esc(u("number")) + "</th><th>" + esc(u("inventors")) + "</th></tr></thead><tbody>" + (E.patents || []).map(function (p) { return '<tr><td class="n">' + esc(p.year) + "</td><td>" + esc(p.title) + '</td><td style="white-space:nowrap">' + esc(p.number) + "</td><td>" + esc(p.inventors) + "</td></tr>"; }).join("") + "</tbody></table></div>";
   };
 
-  function outcomeOf(a) {
-    var s = (a.next || "").toLowerCase(); if (!s) return "";
-    if (/energy and thermochemistry lab|bandung institute of technology/.test(s)) return "itb";
-    if (/phd|msc|master|student|erasmus|graduate/.test(s)) return "abroad";
-    if (/lecturer|university/.test(s)) return "academia";
-    return "industry";
+  /* ---------- ALUMNI: one record per person ----------
+     ETC.alumni (data-records.js) holds one row per thesis; rows with the same name are one person.
+     ETC.alumniNow adds where each person is now; approved updates sent through alumni-update.html
+     (Google Sheet, ETC.lab.alumniScript) are merged on top in E._alumniUpdates.                */
+  var LINKS = [["linkedin", "LinkedIn"], ["scholar", "Google Scholar"], ["orcid", "ORCID"], ["researchgate", "ResearchGate"], ["web", "Website"]];
+  function safeUrl(s) { s = String(s || "").trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : ""; }
+  function alumniPeople() {
+    var map = {}, list = [], now = E.alumniNow || {}, upd = E._alumniUpdates || {};
+    (E.alumni || []).forEach(function (a) {
+      var id = slug(a.name), p = map[id];
+      if (!p) { p = map[id] = { id: id, name: a.name, theses: [] }; list.push(p); }
+      p.theses.push(a);
+    });
+    Object.keys(upd).forEach(function (id) {
+      var x = upd[id]; if (map[id] || !x.name) return;
+      var p = map[id] = { id: id, name: String(x.name).slice(0, 120), theses: [], added: true }; list.push(p);
+      if (x.degree) p.theses.push({ name: p.name, degree: String(x.degree).slice(0, 5), year: +x.year || "", thesis: String(x.thesis || "").slice(0, 300), next: "" });
+    });
+    list.forEach(function (p) {
+      p.theses.sort(function (a, b) { return (b.year - a.year) || (a.degree === "MSc" ? -1 : 1); });
+      p.year = p.theses.length ? +p.theses[0].year || 0 : 0;
+      p.degs = p.theses.map(function (t) { return t.degree; });
+      var n = {}, a = now[p.id] || {}, b = upd[p.id] || {};
+      Object.keys(a).forEach(function (k) { n[k] = a[k]; });
+      Object.keys(b).forEach(function (k) { if (b[k] !== "" && b[k] != null) n[k] = b[k]; });
+      p.now = n; p.next = p.theses.length ? p.theses[0].next : "";
+      p.known = !!(n.org || n.role || n.city);
+      p.topic = topicsOf(p.theses.map(function (t) { return t.thesis; }).join(" "))[0] || "";
+    });
+    list.sort(function (a, b) { return (b.year - a.year) || a.name.localeCompare(b.name); });
+    return list;
+  }
+  function alumCard(p, opt) {
+    opt = opt || {};
+    var n = p.now, deg = p.theses.map(function (t) { return esc(t.degree) + " " + esc(t.year); }).join(" · ");
+    var photo = safeUrl(n.photo), pic = photo ? '<img class="alum-ph" src="' + esc(photo) + '" alt="" loading="lazy">' : '<span class="alum-in" aria-hidden="true">' + esc(initials(p.name)) + "</span>";
+    var where = "";
+    if (p.known) {
+      var line = [n.role, n.org].filter(Boolean).map(esc).join(", ");
+      var loc = [n.city, n.country].filter(Boolean).map(esc).join(", ");
+      where = '<p class="alum-now">' + (line ? "<b>" + line + "</b>" : "") + (loc ? '<span class="loc">' + loc + "</span>" : "") + "</p>";
+    } else if (p.next) where = '<p class="alum-now">' + esc(p.next) + "</p>";
+    else where = '<p class="alum-ask">' + T3("Where are you now?", "Di mana Anda sekarang?", "現在の所属は？") + "</p>";
+    var th = '<ol class="alum-th">' + p.theses.map(function (t) { return "<li><b>" + esc(t.degree) + "</b><i>" + esc(t.thesis) + "</i></li>"; }).join("") + "</ol>";
+    var links = LINKS.filter(function (l) { return safeUrl((n.links || {})[l[0]]); }).map(function (l) { return '<a href="' + esc(safeUrl(n.links[l[0]])) + '" target="_blank" rel="noopener">' + l[1] + "</a>"; }).join("");
+    var quote = n.note ? '<p class="alum-q">' + esc(String(n.note).slice(0, 240)) + "</p>" : "";
+    var edit = opt.noEdit ? "" : '<a class="ed" href="alumni-update.html?id=' + encodeURIComponent(p.id) + '">' + T3("Update info", "Perbarui data", "情報を更新") + "</a>";
+    var search = [p.name, n.role, n.org, n.city, n.country, p.next].concat(p.theses.map(function (t) { return t.thesis + " " + t.year; })).join(" ").toLowerCase();
+    return '<article class="alum ' + p.topic + '" data-id="' + esc(p.id) + '" data-d="' + esc(p.degs.join(" ")) + '" data-k="' + (p.known ? 1 : 0) + '" data-s="' + esc(search) + '">' + pic +
+      '<div><div class="alum-deg">' + deg + "</div><h3>" + esc(p.name) + "</h3>" + where + th + quote + (links || edit ? '<div class="alum-foot">' + links + edit + "</div>" : "") + "</div></article>";
   }
   R.alumni = function (el) {
-    var A = (E.alumni || []).slice(), topic = el.getAttribute("data-topic");
-    if (topic) A = A.filter(function (a) { return topicsOf(a.thesis).indexOf(topic) >= 0; });
-    function card(a) { return '<div class="person" data-d="' + a.degree + '" data-s="' + esc((a.name + " " + a.thesis + " " + a.next + " " + a.year).toLowerCase()) + '"><span class="avatar ' + (topicsOf(a.thesis)[0] || "") + '" aria-hidden="true">' + esc(initials(a.name)) + '</span><div><span class="lvl">' + esc(a.degree) + " " + a.year + "</span><b>" + esc(a.name) + "</b><p><i>" + esc(a.thesis) + "</i></p>" + (a.next ? '<p style="color:var(--ink);font-weight:500;margin-top:6px">→ ' + esc(a.next) + "</p>" : "") + "</div></div>"; }
-    if (topic) { el.innerHTML = A.length ? '<div class="people">' + A.slice(0, +el.getAttribute("data-limit") || 99).map(card).join("") + "</div>" : ""; return; }
+    var A = alumniPeople(), topic = el.getAttribute("data-topic");
+    if (topic) {
+      A = A.filter(function (p) { return p.theses.some(function (t) { return topicsOf(t.thesis).indexOf(topic) >= 0; }); });
+      el.innerHTML = A.length ? '<div class="alumni-list">' + A.slice(0, +el.getAttribute("data-limit") || 99).map(function (p) { return alumCard(p, { noEdit: true }); }).join("") + "</div>" : "";
+      return;
+    }
     var st = el._st || { q: "", d: "" };
-    el.innerHTML = '<div class="tools"><input type="search" data-q placeholder="' + esc(u("searchAlumni")) + '"><div class="chips"><button class="chip" data-d="">' + esc(u("all")) + " · " + A.length + '</button><button class="chip" data-d="MSc">' + esc(u("master")) + " · " + A.filter(function (a) { return a.degree === "MSc"; }).length + '</button><button class="chip" data-d="BSc">' + esc(u("bachelor")) + " · " + A.filter(function (a) { return a.degree === "BSc"; }).length + '</button></div><span class="count" data-n></span></div><div class="people">' + A.map(card).join("") + "</div>";
+    function cnt(f) { return A.filter(f).length; }
+    el.innerHTML = '<div class="tools"><input type="search" data-q placeholder="' + esc(u("searchAlumni")) + '"><div class="chips">' +
+      '<button class="chip" data-d="">' + esc(u("all")) + " · " + A.length + "</button>" +
+      '<button class="chip" data-d="MSc">' + esc(u("master")) + " · " + cnt(function (p) { return p.degs.indexOf("MSc") >= 0; }) + "</button>" +
+      '<button class="chip" data-d="BSc">' + esc(u("bachelor")) + " · " + cnt(function (p) { return p.degs.indexOf("BSc") >= 0; }) + "</button>" +
+      '<button class="chip" data-d="?">' + T3("Not yet updated", "Belum diperbarui", "未更新") + " · " + cnt(function (p) { return !p.known; }) + "</button>" +
+      '</div><span class="count" data-n></span></div><div class="alumni-list">' + A.map(function (p) { return alumCard(p); }).join("") + "</div>";
     var q = $("[data-q]", el), n = $("[data-n]", el); q.value = st.q;
-    function render() { var s = q.value.trim().toLowerCase(), c = 0; $$(".person", el).forEach(function (p) { var on = (!s || p.getAttribute("data-s").indexOf(s) >= 0) && (!st.d || p.getAttribute("data-d") === st.d); p.hidden = !on; if (on) c++; }); n.textContent = c + " " + u("alumni"); $$("button[data-d]", el).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-d") === st.d); }); st.q = q.value; el._st = st; }
+    function render() {
+      var s = q.value.trim().toLowerCase(), c = 0;
+      $$(".alum", el).forEach(function (p) {
+        var d = st.d, okD = !d || (d === "?" ? p.getAttribute("data-k") === "0" : (" " + p.getAttribute("data-d") + " ").indexOf(" " + d + " ") >= 0);
+        var on = okD && (!s || p.getAttribute("data-s").indexOf(s) >= 0); p.hidden = !on; if (on) c++;
+      });
+      n.textContent = c + " " + u("alumni");
+      $$("button[data-d]", el).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-d") === st.d); });
+      st.q = q.value; el._st = st;
+    }
     q.addEventListener("input", render);
     $$("button[data-d]", el).forEach(function (b) { b.addEventListener("click", function () { st.d = b.getAttribute("data-d"); render(); }); });
     render();
   };
 
   R.outcomes = function (el) {
-    var A = (E.alumni || []).filter(function (a) { return a.next; }), c = { abroad: 0, itb: 0, industry: 0, academia: 0 };
-    A.forEach(function (a) { var o = outcomeOf(a); if (c[o] != null) c[o]++; });
-    var tot = A.length || 1, col = { abroad: "#1fa3e0", itb: "#0d6e9a", industry: "#ff7a1a", academia: "#5fb36a" }, key = { abroad: "oAbroad", itb: "oItb", industry: "oInd", academia: "oAcad" };
-    el.innerHTML = '<div class="hbar">' + Object.keys(c).map(function (k) { return '<i style="width:' + (c[k] / tot * 100) + "%;background:" + col[k] + '"></i>'; }).join("") + '</div><div class="legend">' + Object.keys(c).map(function (k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(u(key[k])) + " · " + c[k] + "</span>"; }).join("") + '</div><p class="small muted" style="margin-top:8px">' + esc(u("basedOn")) + "</p>";
+    var A = alumniPeople(), K = A.filter(function (p) { return p.known && p.now.sector; }), c = { abroad: 0, itb: 0, industry: 0, academia: 0 };
+    K.forEach(function (p) {
+      var s = p.now.sector, home = /indonesia/i.test(p.now.country || "");
+      if (s === "study") c[home ? "itb" : "abroad"]++; else if (s === "academia") c.academia++; else c.industry++;
+    });
+    var tot = K.length || 1, col = { abroad: "#1565c0", itb: "#7f9dc0", industry: "#c8590e", academia: "#0f6a66" }, key = { abroad: "oAbroad", itb: "oItb", industry: "oInd", academia: "oAcad" };
+    el.innerHTML = '<div class="hbar">' + Object.keys(c).map(function (k) { return '<i style="width:' + (c[k] / tot * 100) + "%;background:" + col[k] + '"></i>'; }).join("") + '</div><div class="legend">' + Object.keys(c).map(function (k) { return '<span><i style="background:' + col[k] + '"></i>' + esc(u(key[k])) + " · " + c[k] + "</span>"; }).join("") + "</div>" +
+      '<p class="outcome-note">' + T3("Based on " + K.length + " of " + A.length + " alumni who shared where they are now. ", "Berdasarkan " + K.length + " dari " + A.length + " alumni yang sudah mengisi posisi saat ini. ", A.length + "名中" + K.length + "名の現在の所属に基づく。") +
+      '<a href="alumni-update.html">' + T3("Alumni: update your info", "Alumni: perbarui data Anda", "修了生の方は近況を更新") + "</a></p>";
   };
 
   var ILL = {
@@ -333,7 +381,7 @@
 
   R.recruit = function (el) {
     if (!L.recruitOpen) { el.innerHTML = ""; return; }
-    el.innerHTML = '<a href="join.html#apply" style="display:block;background:var(--flame);color:#fff;text-align:center;padding:9px 16px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-decoration:none">▲ ' + esc(tr(L.recruitLabel)).toUpperCase() + " · " + esc(u("apply")).toUpperCase() + " →</a>";
+    el.innerHTML = '<a class="recruit-bar" href="join.html#apply"><div class="wrap"><b>' + esc(tr(L.recruitLabel)) + "</b><span>" + esc(u("apply")) + "</span></div></a>";
   };
 
   /* embedded dashboards (assets/embeds/*.html) report their height so the frame fits */
@@ -510,21 +558,17 @@
     }).catch(function () {});
   }
 
-  /* ================= MOTION: heat gauge, embers, staggered reveals ================= */
+  /* ================= MOTION: rising embers in the home hero + fade-in on scroll ================= */
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   (function () {
-    var hb = document.createElement("div"); hb.className = "heatbar"; document.body.appendChild(hb);
-    function upd() { var h = document.documentElement.scrollHeight - innerHeight; hb.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }
-    addEventListener("scroll", upd, { passive: true }); upd();
-    $$(".grid,.people,.news,.subs,.figs,.equip").forEach(function (g) { if (!g.classList.contains("reveal")) g.classList.add("reveal-stagger"); });
     var hero = $(".hero");
-    if (!hero || still) return;
+    if (!hero || still || !window.IntersectionObserver) return;
     var cv = document.createElement("canvas"); cv.className = "embers"; cv.setAttribute("aria-hidden", "true"); hero.insertBefore(cv, $(".wrap", hero));
     var ctx = cv.getContext("2d"), P = [], W, H, dpr = Math.min(2, devicePixelRatio || 1), run = true;
     function size() { W = cv.width = hero.offsetWidth * dpr; H = cv.height = hero.offsetHeight * dpr; cv.style.width = hero.offsetWidth + "px"; cv.style.height = hero.offsetHeight + "px"; }
     function spawn() { return { x: W * (.45 + Math.random() * .55), y: H + Math.random() * 40, r: (1 + Math.random() * 2.4) * dpr, vy: (.35 + Math.random() * .9) * dpr, vx: (Math.random() - .5) * .4 * dpr, life: 0, max: 260 + Math.random() * 240, w: Math.random() * 6.28 }; }
     size(); addEventListener("resize", size); for (var i = 0; i < 46; i++) { var p = spawn(); p.y = Math.random() * H; P.push(p); }
-    new IntersectionObserver(function (e) { run = e[0].isIntersecting; if (run) loop(); }).observe(hero);
+    new IntersectionObserver(function (e) { var was = run; run = e[0].isIntersecting; if (run && !was) loop(); }).observe(hero);
     function loop() {
       if (!run) return; ctx.clearRect(0, 0, W, H);
       P.forEach(function (p, i) {
@@ -541,6 +585,138 @@
   })();
   if ("IntersectionObserver" in window && !still) {
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .12 });
-    $$(".reveal,.reveal-stagger").forEach(function (r) { io.observe(r); });
-  } else { $$(".reveal,.reveal-stagger").forEach(function (r) { r.classList.add("in"); }); }
+    $$(".reveal").forEach(function (r) { io.observe(r); });
+  } else { $$(".reveal").forEach(function (r) { r.classList.add("in"); }); }
+
+  /* ================= ALUMNI UPDATE FORM (alumni-update.html) =================
+     Sends to the Google Apps Script in ETC.lab.alumniScript (Google Sheet, approved by the lab),
+     or, when that is empty, prepares an email to the lab. Nothing is published until approved. */
+  var afRefresh = null;
+  (function () {
+    var form = $("#af"); if (!form) return;
+    function v(id) { var x = $("#af-" + id); return x ? x.value.trim() : ""; }
+    function set(id, val) { var x = $("#af-" + id); if (x) x.value = val == null ? "" : val; }
+    var sel = $("#af-person"), people = [];
+    var SECT = [["study", "Graduate study", "Studi lanjut (S2/S3)", "大学院進学"], ["academia", "Academia & research", "Akademisi & peneliti", "大学・研究機関"],
+      ["industry", "Industry & energy sector", "Industri & sektor energi", "産業・エネルギー分野"], ["government", "Government & public sector", "Pemerintahan & sektor publik", "官公庁・公的機関"],
+      ["entrepreneur", "Entrepreneur", "Wirausaha", "起業"], ["other", "Other", "Lainnya", "その他"]];
+    function fillSectors() {
+      var s = $("#af-sector"), keep = s.value, i = { en: 1, id: 2, ja: 3 }[LANG] || 1;
+      s.innerHTML = '<option value="">—</option>' + SECT.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[i]) + "</option>"; }).join("");
+      s.value = keep;
+    }
+    function fillPeople() {
+      /* newest graduates first, grouped by graduation year (latest degree), then A–Z within a year */
+      people = alumniPeople().slice().sort(function (a, b) { return (b.year - a.year) || a.name.localeCompare(b.name); });
+      var cur = sel.value || new URLSearchParams(location.search).get("id") || "";
+      var first = { en: "— Select your name —", id: "— Pilih nama Anda —", ja: "— 氏名を選択 —" }, last = { en: "I am not listed (new entry)", id: "Nama saya belum ada (entri baru)", ja: "一覧にない（新規登録）" };
+      var gradYr = { en: "Graduated ", id: "Lulus ", ja: "修了 " }, noYr = { en: "Year not recorded", id: "Tahun belum tercatat", ja: "年不明" };
+      var html = '<option value="">' + esc(tr(first)) + "</option>", open = null;
+      people.forEach(function (p) {
+        var g = p.year ? tr(gradYr) + p.year : tr(noYr);
+        if (g !== open) { html += (open === null ? "" : "</optgroup>") + '<optgroup label="' + esc(g) + '">'; open = g; }
+        html += '<option value="' + esc(p.id) + '">' + esc(p.name) + (p.theses.length ? " (" + esc(p.theses.map(function (t) { return t.degree + " " + t.year; }).join(", ")) + ")" : "") + "</option>";
+      });
+      if (open !== null) html += "</optgroup>";
+      sel.innerHTML = html + '<option value="__new">' + esc(tr(last)) + "</option>";
+      sel.value = cur; if (sel.value !== cur) sel.value = "";
+    }
+    function person() { var id = sel.value; return people.filter(function (p) { return p.id === id; })[0] || null; }
+    function prefill() {
+      var p = person(), n = p ? p.now : {};
+      $("#af-newbox").hidden = sel.value !== "__new";
+      ["role", "org", "city", "country", "photo", "note"].forEach(function (k) { set(k, n[k] || ""); });
+      set("sector", n.sector || "");
+      LINKS.forEach(function (l) { set(l[0], (n.links || {})[l[0]] || ""); });
+      preview();
+    }
+    function collect() {
+      var p = person(), isNew = sel.value === "__new", links = {};
+      LINKS.forEach(function (l) { if (v(l[0])) links[l[0]] = v(l[0]); });
+      var name = isNew ? v("name") : (p ? p.name : "");
+      return {
+        id: isNew ? slug(name || "new-alumni") : (p ? p.id : ""), name: name, isNew: isNew,
+        degree: isNew ? v("degree") : "", year: isNew ? v("year") : "", thesis: isNew ? v("thesis") : "",
+        sector: v("sector"), role: v("role"), org: v("org"), city: v("city"), country: v("country"),
+        links: links, photo: v("photo"), note: v("note").slice(0, 240), updated: new Date().toISOString().slice(0, 10)
+      };
+    }
+    function preview() {
+      var r = collect(), p = person(), box = $("#af-preview");
+      $("#af-count").textContent = v("note").length;
+      if (!r.name) { box.innerHTML = '<p class="muted small">' + T3("Select your name to see your card.", "Pilih nama Anda untuk melihat kartu.", "氏名を選ぶとカードが表示されます。") + "</p>"; return; }
+      var draft = { id: r.id, name: r.name, theses: p ? p.theses : (r.degree ? [{ degree: r.degree, year: r.year, thesis: r.thesis }] : []), now: r, next: "" };
+      draft.degs = draft.theses.map(function (t) { return t.degree; });
+      draft.known = !!(r.org || r.role || r.city);
+      draft.topic = topicsOf(draft.theses.map(function (t) { return t.thesis; }).join(" "))[0] || "";
+      box.innerHTML = '<div class="alumni-list">' + alumCard(draft, { noEdit: true }) + "</div>";
+    }
+    function msg(kind, html) { var m = $("#af-msg"); m.className = "af-msg " + kind; m.innerHTML = html; m.hidden = false; m.scrollIntoView({ block: "nearest" }); }
+    function validate(r) {
+      var bad = [];
+      $$(".bad", form).forEach(function (x) { x.classList.remove("bad"); });
+      function mark(id) { var x = $("#af-" + id); if (x) x.classList.add("bad"); bad.push(id); }
+      if (!sel.value) mark("person");
+      if (r.isNew) { if (!r.name) mark("name"); if (!/^(BSc|MSc|PhD)$/.test(r.degree)) mark("degree"); if (!/^(19|20)\d\d$/.test(r.year)) mark("year"); }
+      if (!r.org && !r.city) { mark("org"); mark("city"); }
+      if (r.city && !r.country) mark("country");
+      LINKS.concat([["photo"]]).forEach(function (l) { var x = v(l[0]); if (x && !safeUrl(x)) mark(l[0]); });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) mark("email");
+      if (!$("#af-consent").checked) mark("consent");
+      return bad;
+    }
+    function asText(r) {
+      return ["ETC Lab alumni update", "Name: " + r.name + (r.isNew ? " (new entry: " + r.degree + " " + r.year + ")" : ""), r.isNew ? "Thesis: " + r.thesis : "",
+        "Sector: " + r.sector, "Position: " + r.role, "Organization: " + r.org, "City: " + r.city, "Country: " + r.country]
+        .concat(LINKS.map(function (l) { return r.links[l[0]] ? l[1] + ": " + r.links[l[0]] : ""; }))
+        .concat([r.photo ? "Photo: " + r.photo : "", r.note ? "Note: " + r.note : "", "Contact email (private): " + v("email"), "", "JSON:", JSON.stringify(r)])
+        .filter(function (x) { return x !== ""; }).join("\n");
+    }
+    var script = safeUrl(L.alumniScript);
+    $("#af-send").innerHTML = (script ? '<button type="submit" class="btn" data-m="script">' + T3("Send update", "Kirim pembaruan", "送信する") + "</button>"
+      : '<button type="submit" class="btn" data-m="email">' + T3("Send by email", "Kirim lewat email", "メールで送信") + "</button>") +
+      '<button type="button" class="btn ghost" data-copy>' + T3("Copy as text", "Salin sebagai teks", "テキストをコピー") + "</button>";
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (v("website2")) return; /* bot trap */
+      var r = collect(), bad = validate(r);
+      if (bad.length) { msg("err", T3("Please check the highlighted fields.", "Mohon periksa isian yang ditandai merah.", "赤枠の項目をご確認ください。")); var f = $(".bad", form); if (f) f.focus(); return; }
+      var payload = JSON.parse(JSON.stringify(r)); payload.contact_email = v("email"); payload.consent = true; payload.lang = LANG;
+      if (script) {
+        msg("", T3("Sending…", "Mengirim…", "送信中…"));
+        fetch(script, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(function () {
+          msg("ok", T3("Thank you! Your update was received. It will appear on the website after the lab confirms it.", "Terima kasih! Pembaruan Anda sudah diterima dan akan tampil setelah dikonfirmasi oleh lab.", "ありがとうございます。研究室で確認後、サイトに反映されます。"));
+          try { sessionStorage.removeItem("etc-alumni-upd"); } catch (er) {}
+        }, function () { msg("err", T3("Sending failed. Please try again, or use “Copy as text” and email it to us.", "Gagal mengirim. Coba lagi, atau gunakan “Salin sebagai teks” lalu kirim lewat email.", "送信できませんでした。もう一度お試しいただくか、テキストをコピーしてメールでお送りください。")); });
+      } else {
+        location.href = "mailto:" + L.email + "?subject=" + encodeURIComponent("[ETC Lab] Alumni update: " + r.name) + "&body=" + encodeURIComponent(asText(r));
+        msg("ok", T3("Your email app has opened with the update. Please press Send there.", "Aplikasi email Anda terbuka berisi pembaruan. Silakan tekan Kirim di sana.", "メールアプリが開きました。送信してください。"));
+      }
+    });
+    form.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-copy]")) return;
+      var r = collect(), txt = asText(r);
+      var ok = function () { msg("ok", T3("Copied. Paste it into an email to ", "Tersalin. Tempel ke email untuk ", "コピーしました。次の宛先へメールで送ってください：") + '<a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a>."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { window.prompt("", txt); }); else window.prompt("", txt);
+    });
+    sel.addEventListener("change", prefill);
+    form.addEventListener("input", function (e) { if (e.target !== sel) preview(); });
+    document.addEventListener("click", function (e) { if (e.target.closest("[data-setlang]")) { fillPeople(); fillSectors(); preview(); } });
+    afRefresh = function () { var keep = sel.value; fillPeople(); sel.value = keep; if (!$("#af-role").value && !$("#af-org").value) prefill(); else preview(); };
+    fillSectors(); fillPeople(); prefill();
+  })();
+
+  /* approved alumni updates from the Google Sheet (cached for 15 minutes) */
+  (function () {
+    var AS = safeUrl(L.alumniScript);
+    if (!AS || !$('[data-render="alumni"],[data-render="outcomes"],#af')) return;
+    var KEY = "etc-alumni-upd", hit = null;
+    try { hit = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+    function use(d) {
+      var m = {}; (Array.isArray(d) ? d : []).forEach(function (x) { if (x && typeof x.id === "string" && x.id) m[x.id] = x; });
+      E._alumniUpdates = m; renderAll(); if (afRefresh) afRefresh();
+    }
+    if (hit && Date.now() - hit.t < 15 * 60e3) { use(hit.d); return; }
+    fetch(AS).then(function (r) { return r.json(); }).then(function (d) { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} use(d); }).catch(function () {});
+  })();
 })();

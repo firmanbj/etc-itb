@@ -163,9 +163,9 @@ ETC.alumni = [
   {"name":"Naufal Zaki Labib Zuhair","degree":"BSc","year":2024,"program":"","thesis":"Experimental Study of Hydrodynamic Analysis on Lab-Scale Three-Reactor Chemical Looping for Hydrogen Production","next":"Afrogreen Build, Indonesia"},
   {"name":"Afgan Rosa Megantara","degree":"BSc","year":2024,"program":"","thesis":"Study on the Effect of Particle Size on Carbonation and Calcination Performance in Calcium Loop Technology in the Cement Industry","next":"Boston Consulting Group (BCG), Indonesia"},
   {"name":"Hyuga Ammar Fariz","degree":"BSc","year":2024,"program":"","thesis":"Dynamic Simulation of Coal-Fired Power Plant Flexibilization by Feedwater Repowering","next":"Honda, Japan"},
-  {"name":"Fahrizki Nurdiaputra","degree":"BSc","year":2024,"program":"","thesis":"Thermodynamic and Techno-Economic Analysis of the Chemical Looping Hydrogen Process","next":"MSc Student at Bandung Institute of Technology"},
+  {"name":"Fahrizki Nurdia Putra Pakaya","degree":"BSc","year":2024,"program":"","thesis":"Thermodynamic and Techno-Economic Analysis of the Chemical Looping Hydrogen Process","next":"MSc Student at Bandung Institute of Technology"},
   {"name":"Alvian Rico Ristian","degree":"BSc","year":2024,"program":"","thesis":"Numerical Study on the Effect of the Ammonia Co-firing Ratio and Air Staging on a 350 MWe Subcritical Carolina-Type Boiler","next":"MSc Student at Bandung Institute of Technology"},
-  {"name":"Pasha Firmansyah","degree":"BSc","year":2024,"program":"","thesis":"Thermodynamic and Fluid Dynamics Analysis of the Co-Combustion of Ammonia and Coal on a Laboratory Scale","next":"MSc Student at Bandung Institute of Technology"},
+  {"name":"Pasha Firmansyah Argadinata","degree":"BSc","year":2024,"program":"","thesis":"Thermodynamic and Fluid Dynamics Analysis of the Co-Combustion of Ammonia and Coal on a Laboratory Scale","next":"MSc Student at Bandung Institute of Technology"},
   {"name":"Teuku Nilnal Lyusi Nashtam","degree":"BSc","year":2024,"program":"","thesis":"Development of an Experimental Configuration for a Coflow Diffusion Flame Burner and Stability Limit Analysis","next":"MSc Student at Bandung Institute of Technology"},
   {"name":"Gabrielle Maruli Tondi Siahaan","degree":"BSc","year":2024,"program":"","thesis":"Large Eddy Simulation of Partial O₂-H₂ Combustion with Steam Dilution in a Multiple Jet Cluster","next":"MSc Student at Erasmus Mundus Joint Master (EMJM) Multiphase program, France, Italy, and Germany"},
   {"name":"Andry Noer","degree":"BSc","year":2024,"program":"","thesis":"Design and Hydrodynamic Analysis of a Three-Reactor Chemical Looping System for Hydrogen Production","next":"Halliburton, Indonesia"},
@@ -177,3 +177,76 @@ ETC.alumni = [
   {"name":"Fachriza Afif Ma'ani","degree":"BSc","year":2023,"program":"","thesis":"Numerical Study of the Combustion of an Ammonia-Hydrogen-Nitrogen-Air Mixture from Partial Ammonia Decomposition","next":"PhD Student at Khalifa University, Abu Dhabi - United Arab Emirates"}
 ]
 ;
+
+/* =====================================================================
+   ALUMNI — WHERE THEY ARE NOW (one entry per person)
+   Key = person id = the name in lower case with dashes, e.g. "azaria-ahmad-haykal".
+   sector: study (graduate student) | academia | industry | government | entrepreneur | other
+   city + country place the person on the alumni map (coordinates come from ETC.places below,
+   or from the Google Sheet geocoder for updates sent through alumni-update.html).
+   path: optional list of earlier stops for joint programmes, drawn as a dashed route.
+   links: linkedin, scholar, orcid, researchgate, web.  aka: other spellings of the name.
+   Approved updates from the alumni form (ETC.lab.alumniScript) override these values.
+   ===================================================================== */
+ETC.alumniNow = {
+  "azaria-ahmad-haykal": { sector: "study", role: "PhD student", org: "The University of Tokyo", city: "Tokyo", country: "Japan" },
+  "teuku-nilnal-lyusi-nashtam": { sector: "study", role: "PhD student", org: "Khalifa University", city: "Abu Dhabi", country: "United Arab Emirates" },
+  "fachriza-afif-ma-ani": { sector: "study", role: "PhD student", org: "Khalifa University", city: "Abu Dhabi", country: "United Arab Emirates" },
+  "fakhrianda-aswin-luthfia-zufar": { sector: "study", role: "MSc/PhD student", org: "King Abdullah University of Science and Technology (KAUST)", city: "Thuwal", country: "Saudi Arabia" },
+  "brian-primana-agung": { sector: "study", role: "MSc student", org: "Queen Mary University of London", city: "London", country: "United Kingdom" },
+  "matthew-justin-lesmana": { sector: "study", role: "MSc student, Erasmus Mundus DENSYS", org: "Université de Lorraine · KTH Royal Institute of Technology", city: "Stockholm", country: "Sweden", path: [["Nancy", "France"]] },
+  "gabrielle-maruli-tondi-siahaan": { sector: "study", role: "MSc student, Erasmus Mundus MULTIPHASE", org: "Mines Saint-Étienne · Politecnico di Torino · TU Munich", city: "Munich", country: "Germany", path: [["Saint-Étienne", "France"], ["Turin", "Italy"]] },
+  "roby-pratama-sitepu": { sector: "study", role: "PhD student", org: "ETC Lab, FTMD ITB", city: "Bandung", country: "Indonesia" },
+  "parman": { sector: "academia", role: "Lecturer", org: "Politeknik Perkapalan Negeri Surabaya (PPNS)", city: "Surabaya", country: "Indonesia" },
+  "hyuga-ammar-fariz": { sector: "industry", role: "Engineer", org: "Honda Motor Co., Ltd.", city: "Tochigi", country: "Japan" },
+  "nauval-rifky": { sector: "industry", role: "Engineer", org: "Nakakin Co., Ltd.", city: "Hirakata", country: "Japan" },
+  "ruth-ajie-widyaseno-putra": { sector: "industry", role: "Engineer", org: "BHI Co., Ltd.", city: "Haman", country: "South Korea" },
+  "arkaan-rasyad-usman": { sector: "industry", role: "Engineer", org: "Micron Technology", city: "Taichung", country: "Taiwan" },
+  "afgan-rosa-megantara": { sector: "industry", role: "Associate", org: "Boston Consulting Group (BCG)", city: "Jakarta", country: "Indonesia" },
+  "muhammad-akif-miftahun-najakhi": { sector: "industry", role: "", org: "Amazon Web Services (AWS)", city: "Jakarta", country: "Indonesia" },
+  "andry-noer": { sector: "industry", role: "Engineer", org: "Halliburton", city: "Jakarta", country: "Indonesia" },
+  "reyhan-fanny-pratama": { sector: "industry", role: "Engineer", org: "AFRY", city: "Jakarta", country: "Indonesia" },
+  "fahrizki-nurdia-putra-pakaya": { sector: "industry", role: "Engineer", org: "Princeton Digital Group (PDG)", city: "Jakarta", country: "Indonesia", aka: ["Fahrizki Nurdiaputra"] },
+  "aldwin-winata-harjono": { sector: "industry", role: "Project Engineer", org: "Digital Edge Indonesia", city: "Jakarta", country: "Indonesia" },
+  "firah-abdullah-lubis": { sector: "industry", role: "Engineer", org: "Synergy Engineering", city: "Jakarta", country: "Indonesia" },
+  "rafif-nova-pratama": { sector: "industry", role: "Engineer", org: "Future Pipe Industries", city: "Jakarta", country: "Indonesia" },
+  "naufal-zaki-labib-zuhair": { sector: "industry", role: "Engineer", org: "Afrogreen Build", city: "Jakarta", country: "Indonesia" },
+  "dwi-budi-suyanto": { sector: "industry", role: "", org: "PT PLN (Persero) Unit Pusat Manajemen Proyek", city: "Jakarta", country: "Indonesia" },
+  "hadits-shofar-fauzi": { sector: "industry", role: "", org: "PT PLN (Persero)", city: "Jakarta", country: "Indonesia" },
+  "eddy-fauzi-effendi": { sector: "industry", role: "", org: "PT PLN Enjiniring, Divisi Energi dan Pembangkit", city: "Jakarta", country: "Indonesia" },
+  "alif-addamaghany-kurniawan": { sector: "industry", role: "Engineer", org: "PT Perminas", city: "", country: "Indonesia" },
+  "anggi-riyo-prambudi": { sector: "industry", role: "", org: "PT PLN Indonesia Power UBP Suralaya", city: "Cilegon", country: "Indonesia" },
+  "teuku-reza-maulana-fasya": { sector: "industry", role: "", org: "PT PLN (Persero) UIP Tanjung Jati B", city: "Jepara", country: "Indonesia" },
+  "ervin-dwi-saputro": { sector: "industry", role: "", org: "PT PLN Indonesia Power UBP Bengkulu", city: "Bengkulu", country: "Indonesia" },
+  "fajar-rahmat-sihotang": { sector: "industry", role: "", org: "PT PLN (Persero) UIP Kalimantan Bagian Timur", city: "Balikpapan", country: "Indonesia" },
+  "raymond-nicholas-silalahi": { sector: "industry", role: "", org: "PT PLN Nusantara Power UP Gorontalo", city: "Gorontalo", country: "Indonesia" }
+};
+
+/* City coordinates [longitude, latitude], key "City|Country". Add a line when an alumnus moves
+   to a city that is not listed (cities sent through the alumni form are located automatically). */
+ETC.places = {
+  "Bandung|Indonesia": [107.6107, -6.8915], "Jakarta|Indonesia": [106.82, -6.21], "Bekasi|Indonesia": [106.99, -6.24], "Cikarang|Indonesia": [107.15, -6.30],
+  "Tangerang|Indonesia": [106.63, -6.18], "Bogor|Indonesia": [106.80, -6.60], "Cilegon|Indonesia": [106.03, -5.89], "Serang|Indonesia": [106.15, -6.12],
+  "Semarang|Indonesia": [110.42, -6.97], "Jepara|Indonesia": [110.74, -6.44], "Yogyakarta|Indonesia": [110.37, -7.80], "Surakarta|Indonesia": [110.82, -7.57],
+  "Surabaya|Indonesia": [112.79, -7.28], "Malang|Indonesia": [112.63, -7.98], "Gresik|Indonesia": [112.65, -7.16], "Denpasar|Indonesia": [115.22, -8.65],
+  "Medan|Indonesia": [98.67, 3.59], "Pekanbaru|Indonesia": [101.45, 0.51], "Palembang|Indonesia": [104.76, -2.98], "Bengkulu|Indonesia": [102.26, -3.80],
+  "Batam|Indonesia": [104.03, 1.13], "Balikpapan|Indonesia": [116.83, -1.27], "Samarinda|Indonesia": [117.15, -0.50], "Banjarmasin|Indonesia": [114.59, -3.32],
+  "Pontianak|Indonesia": [109.33, -0.03], "Makassar|Indonesia": [119.42, -5.14], "Gorontalo|Indonesia": [123.06, 0.54], "Manado|Indonesia": [124.84, 1.47],
+  "Tokyo|Japan": [139.76, 35.71], "Yokohama|Japan": [139.64, 35.44], "Tochigi|Japan": [139.88, 36.56], "Osaka|Japan": [135.50, 34.69], "Hirakata|Japan": [135.65, 34.81],
+  "Kyoto|Japan": [135.77, 35.01], "Nagoya|Japan": [136.91, 35.18], "Sendai|Japan": [140.87, 38.27], "Fukuoka|Japan": [130.40, 33.59], "Sapporo|Japan": [141.35, 43.06],
+  "Seoul|South Korea": [126.98, 37.57], "Daejeon|South Korea": [127.38, 36.35], "Changwon|South Korea": [128.68, 35.23], "Haman|South Korea": [128.41, 35.27], "Busan|South Korea": [129.08, 35.18],
+  "Taipei|Taiwan": [121.56, 25.03], "Hsinchu|Taiwan": [120.97, 24.80], "Taichung|Taiwan": [120.67, 24.14], "Tainan|Taiwan": [120.21, 22.99],
+  "Beijing|China": [116.40, 39.90], "Shanghai|China": [121.47, 31.23], "Hong Kong|China": [114.17, 22.32], "Singapore|Singapore": [103.82, 1.35],
+  "Kuala Lumpur|Malaysia": [101.69, 3.14], "Bangkok|Thailand": [100.50, 13.76], "Sydney|Australia": [151.21, -33.87], "Melbourne|Australia": [144.96, -37.81],
+  "Brisbane|Australia": [153.03, -27.47], "Perth|Australia": [115.86, -31.95], "Thuwal|Saudi Arabia": [39.10, 22.31], "Riyadh|Saudi Arabia": [46.68, 24.71],
+  "Abu Dhabi|United Arab Emirates": [54.37, 24.45], "Dubai|United Arab Emirates": [55.27, 25.20], "Doha|Qatar": [51.53, 25.29],
+  "London|United Kingdom": [-0.12, 51.50], "Cambridge|United Kingdom": [0.12, 52.21], "Oxford|United Kingdom": [-1.26, 51.75], "Manchester|United Kingdom": [-2.24, 53.48],
+  "Edinburgh|United Kingdom": [-3.19, 55.95], "Sheffield|United Kingdom": [-1.47, 53.38], "Nancy|France": [6.18, 48.69], "Paris|France": [2.35, 48.85],
+  "Lyon|France": [4.84, 45.76], "Saint-Étienne|France": [4.39, 45.44], "Toulouse|France": [1.44, 43.60], "Stockholm|Sweden": [18.07, 59.35],
+  "Gothenburg|Sweden": [11.97, 57.71], "Lund|Sweden": [13.19, 55.70], "Trondheim|Norway": [10.40, 63.43], "Copenhagen|Denmark": [12.57, 55.68],
+  "Delft|Netherlands": [4.36, 52.01], "Eindhoven|Netherlands": [5.48, 51.44], "Twente|Netherlands": [6.86, 52.24], "Leuven|Belgium": [4.70, 50.88],
+  "Munich|Germany": [11.57, 48.15], "Aachen|Germany": [6.08, 50.78], "Berlin|Germany": [13.40, 52.52], "Stuttgart|Germany": [9.18, 48.78],
+  "Karlsruhe|Germany": [8.40, 49.01], "Darmstadt|Germany": [8.65, 49.87], "Turin|Italy": [7.69, 45.07], "Milan|Italy": [9.19, 45.46],
+  "Barcelona|Spain": [2.17, 41.39], "Madrid|Spain": [-3.70, 40.42], "Zurich|Switzerland": [8.54, 47.38], "Lausanne|Switzerland": [6.63, 46.52],
+  "Houston|United States": [-95.37, 29.76], "Boston|United States": [-71.06, 42.36], "Toronto|Canada": [-79.38, 43.65], "Vancouver|Canada": [-123.12, 49.28]
+};

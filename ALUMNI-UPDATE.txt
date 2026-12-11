@@ -1,0 +1,52 @@
+ETC LAB WEBSITE - ALUMNI SELF-UPDATE (Google Sheet + approval)
+==============================================================
+Alumni open alumni-update.html (link on alumni.html, the People menu and every alumni card),
+choose their name and fill in position, organization, city, country, profile links and one sentence.
+The update goes to a Google Sheet owned by the lab. Nothing appears on the website until the lab
+sets the row to "approved". Approved data then shows automatically in:
+  - the alumni directory (alumni.html, research theme pages)
+  - the "After the ETC Lab" outcome bar
+  - the world map (assets/embeds/alumni-world.html)
+
+Until the Sheet is set up, the form still works: it opens an email to the lab with the update.
+
+ONE-TIME SETUP (about 10 minutes)
+---------------------------------
+1. Create a new Google Sheet, e.g. "ETC Lab - Alumni updates" (a lab Google account is best,
+   so it can be handed over later).
+2. In the Sheet: Extensions -> Apps Script. Delete the sample code, paste ALL of
+   tools/alumni-apps-script.gs, and press Save.
+3. In the toolbar choose the function "setup" -> Run -> allow access.
+   ("Google hasn't verified this app" appears because the script is your own:
+    Advanced -> Go to ... (unsafe) -> Allow.)  A sheet named "Updates" is created.
+4. Deploy -> New deployment -> gear icon -> Web app.
+     Execute as: Me
+     Who has access: Anyone
+   Deploy, then copy the Web app URL (it ends with /exec).
+5. Paste that URL in assets/js/data-lab.js:
+     alumniScript: "https://script.google.com/macros/s/..../exec",
+   and upload/commit data-lab.js.
+
+DAILY USE
+---------
+- You receive an email "[ETC Lab] Alumni update: <name>" for each new submission.
+- Open the Sheet. New rows are "pending" (yellow).
+- Check the row (the email column helps you confirm it is really that person).
+- Change status to "approved" (green) to publish, or "rejected" (red) to ignore.
+- You may correct role, org, city, country, lat, lon directly in the row before approving.
+  lat/lon are filled automatically from the city; fix them if a dot lands in the wrong place.
+- If someone sends several updates, the newest approved row is used.
+- The website reads approved rows when a page opens (cached 15 minutes per visitor).
+
+PERMANENT RECORD (optional, once in a while)
+--------------------------------------------
+Approved updates live in the Sheet. To keep them in the website code as well, copy the values into
+assets/js/data-records.js -> ETC.alumniNow (one line per person). New cities can be added to
+ETC.places in the same file.
+
+NOTES
+-----
+- After changing tools/alumni-apps-script.gs: Deploy -> Manage deployments -> Edit (pencil)
+  -> Version: New version -> Deploy. The /exec URL stays the same.
+- Email addresses stay in the Sheet only; they are never sent to the website.
+- To stop the notification emails, set NOTIFY = false at the top of the script.

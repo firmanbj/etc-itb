@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var l;try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("etc-lang");}catch(e){}if(!l){var n=(navigator.language||"en").slice(0,2);l=(n==="id"||n==="ja")?n:"en";}if(["en","id","ja"].indexOf(l)<0)l="en";document.documentElement.setAttribute("data-lang",l);})();</script>
+<title>Alumni: update your info · ETC Lab FTMD ITB</title>
+<meta name="description" content="ETC Lab alumni can update their position, affiliation, location and profile links.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-etc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="alumni-update.html">
+<main id="main">
+<section class="page-hero"><div class="ph-photo" style="background-image:url('assets/img/team-2026.jpg')"></div>
+  <div class="wrap"><div class="crumbs"><a href="index.html"><span data-l="en">Home</span><span data-l="id">Beranda</span><span data-l="ja">ホーム</span></a> / <a href="alumni.html"><span data-l="en">Alumni</span><span data-l="id">Alumni</span><span data-l="ja">修了生</span></a></div>
+  <h1><span data-l="en">Alumni: update your info</span><span data-l="id">Alumni: perbarui data Anda</span><span data-l="ja">修了生：近況の更新</span></h1>
+  <p><span data-l="en">Tell us where you are now. Your position, affiliation and city appear in the alumni directory and on the world map after the lab confirms them.</span><span data-l="id">Beri tahu kami posisi Anda saat ini. Jabatan, afiliasi, dan kota Anda tampil di direktori alumni dan peta dunia setelah dikonfirmasi oleh lab.</span><span data-l="ja">現在の所属をお知らせください。研究室で確認後、修了生一覧と世界地図に反映されます。</span></p></div>
+</section>
+
+<section class="section white"><div class="wrap">
+<form id="af" class="af" novalidate>
+  <div>
+    <fieldset>
+      <legend><span data-l="en">1. Who you are</span><span data-l="id">1. Identitas</span><span data-l="ja">1. 氏名</span></legend>
+      <div class="af-f"><label for="af-person"><span data-l="en">Your name</span><span data-l="id">Nama Anda</span><span data-l="ja">氏名</span></label><select id="af-person"></select>
+        <p class="af-hint"><span data-l="en">Listed by name with degree and graduation year.</span><span data-l="id">Diurutkan menurut nama, dengan jenjang dan tahun lulus.</span><span data-l="ja">氏名・学位・修了年で表示しています。</span></p></div>
+      <div id="af-newbox" hidden>
+        <div class="af-row">
+          <div class="af-f full"><label for="af-name"><span data-l="en">Full name (without titles)</span><span data-l="id">Nama lengkap (tanpa gelar)</span><span data-l="ja">氏名（敬称なし）</span></label><input id="af-name" maxlength="120" autocomplete="name"></div>
+          <div class="af-f"><label for="af-degree"><span data-l="en">Degree at the ETC Lab</span><span data-l="id">Jenjang di ETC Lab</span><span data-l="ja">ETC研究室での学位</span></label><select id="af-degree"><option value="">—</option><option>BSc</option><option>MSc</option><option>PhD</option></select></div>
+          <div class="af-f"><label for="af-year"><span data-l="en">Graduation year</span><span data-l="id">Tahun lulus</span><span data-l="ja">修了年</span></label><input id="af-year" inputmode="numeric" maxlength="4" placeholder="2024"></div>
+          <div class="af-f full"><label for="af-thesis"><span data-l="en">Thesis title</span><span data-l="id">Judul tugas akhir / tesis</span><span data-l="ja">論文題目</span></label><input id="af-thesis" maxlength="300"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span data-l="en">2. Where you are now</span><span data-l="id">2. Posisi saat ini</span><span data-l="ja">2. 現在の所属</span></legend>
+      <div class="af-row">
+        <div class="af-f"><label for="af-sector"><span data-l="en">Current status</span><span data-l="id">Status saat ini</span><span data-l="ja">現在の状況</span></label>
+          <select id="af-sector"></select></div>
+        <div class="af-f"><label for="af-role"><span data-l="en">Position</span><span data-l="id">Jabatan / posisi</span><span data-l="ja">役職</span> <small>(PhD student, Process Engineer…)</small></label><input id="af-role" maxlength="100"></div>
+        <div class="af-f full"><label for="af-org"><span data-l="en">Organization / affiliation</span><span data-l="id">Instansi / afiliasi</span><span data-l="ja">所属機関</span></label><input id="af-org" maxlength="160" autocomplete="organization"></div>
+        <div class="af-f"><label for="af-city"><span data-l="en">City</span><span data-l="id">Kota</span><span data-l="ja">都市</span></label><input id="af-city" maxlength="80" placeholder="Jakarta, Tokyo, Munich…"></div>
+        <div class="af-f"><label for="af-country"><span data-l="en">Country</span><span data-l="id">Negara</span><span data-l="ja">国</span></label><input id="af-country" maxlength="60" list="af-countries" autocomplete="country-name"></div>
+      </div>
+      <p class="af-hint"><span data-l="en">The city places you on the alumni map. Use the city where you work or study.</span><span data-l="id">Kota menentukan posisi Anda di peta alumni. Isi kota tempat Anda bekerja atau studi.</span><span data-l="ja">都市名は修了生マップの位置に使われます。勤務地・就学地を入力してください。</span></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span data-l="en">3. Profile links (optional)</span><span data-l="id">3. Tautan profil (opsional)</span><span data-l="ja">3. プロフィールリンク（任意）</span></legend>
+      <div class="af-row">
+        <div class="af-f"><label for="af-linkedin">LinkedIn</label><input id="af-linkedin" type="url" inputmode="url" placeholder="https://www.linkedin.com/in/…"></div>
+        <div class="af-f"><label for="af-scholar">Google Scholar</label><input id="af-scholar" type="url" inputmode="url" placeholder="https://scholar.google.com/citations?user=…"></div>
+        <div class="af-f"><label for="af-orcid">ORCID</label><input id="af-orcid" type="url" inputmode="url" placeholder="https://orcid.org/0000-…"></div>
+        <div class="af-f"><label for="af-researchgate">ResearchGate</label><input id="af-researchgate" type="url" inputmode="url" placeholder="https://www.researchgate.net/profile/…"></div>
+        <div class="af-f"><label for="af-web"><span data-l="en">Personal website</span><span data-l="id">Situs pribadi</span><span data-l="ja">個人サイト</span></label><input id="af-web" type="url" inputmode="url" placeholder="https://…"></div>
+        <div class="af-f"><label for="af-photo"><span data-l="en">Photo link</span><span data-l="id">Tautan foto</span><span data-l="ja">写真のリンク</span> <small>(https://…)</small></label><input id="af-photo" type="url" inputmode="url" placeholder="https://…"></div>
+        <div class="af-f full"><label for="af-note"><span data-l="en">One sentence for current students</span><span data-l="id">Satu kalimat untuk mahasiswa saat ini</span><span data-l="ja">在学生へのひとこと</span> <small>(<span id="af-count">0</span>/240)</small></label><textarea id="af-note" maxlength="240"></textarea></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span data-l="en">4. Confirm</span><span data-l="id">4. Konfirmasi</span><span data-l="ja">4. 確認</span></legend>
+      <div class="af-f"><label for="af-email"><span data-l="en">Your email</span><span data-l="id">Email Anda</span><span data-l="ja">メールアドレス</span> <small><span data-l="en">(only for the lab to verify, never shown)</span><span data-l="id">(hanya untuk verifikasi oleh lab, tidak ditampilkan)</span><span data-l="ja">（確認用のみ・非公開）</span></small></label><input id="af-email" type="email" autocomplete="email" maxlength="120"></div>
+      <label class="af-check" for="af-consent"><input type="checkbox" id="af-consent"><span><span data-l="en">I agree that my name, position, affiliation, city, links and sentence are shown on etc-itb.id.</span><span data-l="id">Saya setuju nama, posisi, afiliasi, kota, tautan, dan kalimat saya ditampilkan di etc-itb.id.</span><span data-l="ja">氏名・役職・所属・都市・リンク・ひとことをetc-itb.idに掲載することに同意します。</span></span></label>
+      <div class="af-hp" aria-hidden="true"><label for="af-website2">Website</label><input id="af-website2" tabindex="-1" autocomplete="off"></div>
+      <div class="af-send" id="af-send" style="margin-top:16px"></div>
+      <div class="af-msg" id="af-msg" role="status" aria-live="polite" hidden></div>
+    </fieldset>
+  </div>
+
+  <aside class="af-side">
+    <h3><span data-l="en">Preview of your card</span><span data-l="id">Pratinjau kartu Anda</span><span data-l="ja">カードのプレビュー</span></h3>
+    <div id="af-preview"></div>
+    <ol class="af-steps">
+      <li><span data-l="en">You send the update.</span><span data-l="id">Anda mengirim pembaruan.</span><span data-l="ja">更新内容を送信します。</span></li>
+      <li><span data-l="en">The lab checks it (usually within a week).</span><span data-l="id">Lab memeriksanya (biasanya dalam satu minggu).</span><span data-l="ja">研究室が確認します（通常1週間以内）。</span></li>
+      <li><span data-l="en">Your card and map location update automatically.</span><span data-l="id">Kartu dan posisi Anda di peta diperbarui otomatis.</span><span data-l="ja">カードと地図上の位置が自動で更新されます。</span></li>
+    </ol>
+  </aside>
+</form>
+<datalist id="af-countries"><option>Indonesia</option><option>Japan</option><option>South Korea</option><option>Taiwan</option><option>China</option><option>Singapore</option><option>Malaysia</option><option>Thailand</option><option>Australia</option><option>Saudi Arabia</option><option>United Arab Emirates</option><option>Qatar</option><option>United Kingdom</option><option>Netherlands</option><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Belgium</option><option>Switzerland</option><option>United States</option><option>Canada</option></datalist>
+</div></section>
+</main>
+<script src="assets/js/data-lab.js"></script>
+<script src="assets/js/data-records.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

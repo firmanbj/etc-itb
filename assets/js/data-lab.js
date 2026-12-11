@@ -21,6 +21,9 @@ ETC.lab = {
   newsSheet: "",
   /* link to the Google Form used to submit news (opened from news.html "Submit news" for lab admins) */
   newsForm: "",
+  /* ALUMNI SELF-UPDATE: paste the Google Apps Script Web App URL (ends with /exec) here (see ALUMNI-UPDATE.txt).
+     Empty = the form on alumni-update.html sends the update by email instead. */
+  alumniScript: "https://script.google.com/macros/s/AKfycbxb3C1L9qFt_soPlDgbY1uuQjZ2bpVCyPjY_Ad1CnjR4dAsfCRAetN4LXuNP7810B9ANA/exec",
   recruitLabel: { en: "Research Team 2026 applications are open", id: "Pendaftaran Tim Peneliti 2026 dibuka", ja: "2026年度 研究チーム募集中" }
 };
 

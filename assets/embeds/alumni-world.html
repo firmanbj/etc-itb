@@ -3,307 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ETC Lab FTMD ITB — Team & Alumni Around the World</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<title>ETC Lab FTMD ITB — Alumni around the world</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
 <style>
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-    font-family: "Arimo", -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--text);
-  }
-  body {
-    padding: 0;
-  }
-  #etc-dash {
-    --blue: #0f8cc4;
-    --red: #ff7a1a;
-    --navy: #0b1a2e;
-    --green: #5fb36a;
-    --ink: #202428;
-    --text: #50555e;
-    --muted: #7c828d;
-    --line: #e2e5ec;
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --s1: #ffe7c7;
-    --s2: #ffc145;
-    --s3: #ff7a1a;
-    --s4: #c4380f;
-    font-size: 15px;
-    line-height: 1.5;
-    max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-    box-sizing: border-box;
-  }
-  #etc-dash * {
-    box-sizing: border-box;
-  }
-  #etc-dash h2, #etc-dash h3 {
-    font-family: "Arimo", sans-serif;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-    margin: 0;
-  }
-  #etc-dash .md-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    padding: 18px 20px 14px;
-    border-radius: 6px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  #etc-dash .md-card.is-fullscreen {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    width: 100vw; height: 100vh;
-    max-width: none;
-    z-index: 99999;
-    margin: 0;
-    border-radius: 0;
-    padding: 14px 18px;
-    display: flex;
-    flex-direction: column;
-    background: #ffffff;
-  }
-  #etc-dash .md-card.is-fullscreen .map-wrapper {
-    flex: 1;
-    height: 100% !important;
-    min-height: 0 !important;
-  }
-  #etc-dash .md-card h3 {
-    font-size: 1.3rem;
-  }
-  #etc-dash .md-card .sub {
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin: 4px 0 10px;
-  }
-  .map-wrapper {
-    position: relative;
-    width: 100%;
-    height: 600px;
-    min-height: 520px;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #edf2f7;
-    border: 1px solid var(--line);
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.06);
-  }
-  #etc-dash svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    user-select: none;
-    cursor: grab;
-    touch-action: none;
-  }
-  #etc-dash svg.is-panning {
-    cursor: grabbing;
-  }
-  #etc-dash svg text {
-    font-family: "Arimo", sans-serif;
-    pointer-events: none;
-    text-shadow: 0 1px 2px #fff, 0 -1px 2px #fff, 1px 0 2px #fff, -1px 0 2px #fff;
-  }
-  #etc-dash .lab {
-    fill: var(--ink);
-    font-size: 11px;
-    font-weight: 600;
-  }
-  #etc-dash .country {
-    fill: #ffffff;
-    stroke: #d0d7de;
-    stroke-width: 0.5;
-    vector-effect: non-scaling-stroke;
-    transition: fill 0.15s, opacity 0.15s;
-  }
-  #etc-dash .country.has-data:hover {
-    filter: brightness(0.92);
-    cursor: pointer;
-  }
-  #etc-dash .md-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 0.82rem;
-    color: var(--text);
-    margin: 6px 0 8px;
-    align-items: center;
-  }
-  #etc-dash .md-legend i {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-    margin-right: 6px;
-    vertical-align: -1px;
-  }
-  #etc-dash .md-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0 10px;
-  }
-  #etc-dash .md-chips button {
-    font-family: "Arimo", sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    padding: 5px 14px;
-    border-radius: 999px;
-    border: 1.5px solid var(--line);
-    background: #fff;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  #etc-dash .md-chips button:hover {
-    border-color: var(--muted);
-  }
-  #etc-dash .md-chips button.on {
-    color: #fff;
-  }
-  .map-zoom-controls {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 15;
-  }
-  .map-zoom-controls button {
-    width: 34px;
-    height: 34px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    color: var(--ink);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    transition: all 0.15s ease;
-    user-select: none;
-    padding: 0;
-  }
-  .map-zoom-controls button:hover {
-    background: #ffffff;
-    border-color: var(--navy);
-    color: var(--navy);
-    transform: scale(1.05);
-  }
-  .map-zoom-controls button:active {
-    transform: scale(0.95);
-  }
-  .map-scale-badge {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 3px 8px;
-    font-size: 0.73rem;
-    font-weight: 600;
-    color: var(--muted);
-    pointer-events: none;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    z-index: 10;
-  }
-  #etc-dash .md-tip {
-    position: absolute;
-    pointer-events: none;
-    background: rgba(255, 255, 255, 0.98);
-    border: 1px solid #d5d9e2;
-    border-left: 3.5px solid var(--navy);
-    box-shadow: 0 8px 24px rgba(25, 79, 107, 0.16);
-    padding: 10px 13px;
-    font-size: 0.8rem;
-    color: var(--ink);
-    max-width: 350px;
-    opacity: 0;
-    transition: opacity 0.12s;
-    z-index: 999999;
-    line-height: 1.45;
-    border-radius: 4px;
-  }
-  #etc-dash .md-tip b {
-    font-family: "Arimo", sans-serif;
-    font-weight: 600;
-    font-size: 0.88rem;
-    color: var(--ink);
-  }
-  #etc-dash .md-tip .tip-sub {
-    color: var(--muted);
-    font-size: 0.74rem;
-    margin-bottom: 5px;
-    display: block;
-  }
-  #etc-dash .md-tip .tip-desc {
-    margin-top: 5px;
-    padding-top: 5px;
-    border-top: 1px dashed var(--line);
-    color: #454a52;
-    font-size: 0.75rem;
-  }
-  #etc-dash .md-tip .tip-item {
-    margin-top: 4px;
-    padding-left: 8px;
-    border-left: 2px solid var(--line);
-    font-size: 0.75rem;
-  }
-  #etc-dash .md-tip .tip-item .role {
-    color: var(--navy);
-    font-weight: 500;
-  }
-  #etc-dash .md-tip .tip-item .thesis {
-    color: var(--muted);
-    font-size: 0.71rem;
-    font-style: italic;
-  }
-  #etc-dash .hit-node {
-    cursor: pointer;
-  }
-  @media (max-width: 768px) {
-    body { padding: 6px; }
-    .map-wrapper { height: 460px; min-height: 420px; }
-    #etc-dash .md-card { padding: 12px 12px 10px; }
-    #etc-dash .md-tip { max-width: 270px; font-size: 0.75rem; }
-  }
-
+  html, body { margin: 0; padding: 0; background: #fff; font-family: "Arimo", Arial, "Noto Sans JP", sans-serif; color: #1c2733; }
+  #etc-dash { --navy:#0b2545; --blue:#1565c0; --orange:#c8590e; --muted:#5a6878; --rule:#c5d0dc; --line:#dde3ea;
+    font-size: 15px; line-height: 1.5; position: relative; box-sizing: border-box; padding: 16px 18px 14px; }
+  #etc-dash * { box-sizing: border-box; }
+  .md-card.is-fullscreen { position: fixed; inset: 0; z-index: 99999; background: #fff; padding: 14px 18px; display: flex; flex-direction: column; }
+  .md-card.is-fullscreen .map-wrapper { flex: 1; height: auto !important; }
+  .md-top { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .md-sum { font-size: .95rem; color: var(--navy); }
+  .md-sum b { font-size: 1.3rem; margin-right: 2px; }
+  .md-layers { display: flex; flex-wrap: wrap; gap: 6px; }
+  .md-layers button { font: inherit; font-size: .84rem; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px;
+    border: 1px solid var(--rule); background: #fff; color: #1c2733; cursor: pointer; border-radius: 0; }
+  .md-layers button:hover { border-color: var(--navy); }
+  .md-layers button i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .md-layers button[aria-pressed="false"] { color: #98a4b3; background: #f4f6f8; }
+  .md-layers button[aria-pressed="false"] i { opacity: .3; }
+  .map-wrapper { position: relative; width: 100%; height: 560px; border: 1px solid var(--line); background: #eef2f7; overflow: hidden; }
+  #md-team { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+  #md-team.is-panning { cursor: grabbing; }
+  .country { fill: #fff; stroke: #cdd6e1; stroke-width: .5; vector-effect: non-scaling-stroke; }
+  .country.has { fill: #d9e5f2; }
+  .country.home { fill: #c8d8eb; }
+  .city-lab { fill: #0b2545; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+  .hit { cursor: pointer; }
+  .map-zoom-controls { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
+  .map-zoom-controls button { width: 32px; height: 32px; background: #fff; border: 1px solid var(--rule); color: var(--navy); font-size: 15px;
+    font-weight: 700; line-height: 1; cursor: pointer; padding: 0; border-radius: 0; }
+  .map-zoom-controls button:hover { border-color: var(--navy); }
+  .map-scale-badge { position: absolute; bottom: 10px; left: 10px; background: #fff; border: 1px solid var(--line); padding: 2px 7px;
+    font-size: .74rem; font-weight: 700; color: var(--muted); pointer-events: none; z-index: 5; }
+  .md-foot { display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; margin-top: 10px; font-size: .86rem; color: var(--muted); }
+  .md-foot a { color: var(--blue); }
+  .md-foot .unk { border-bottom: 1px dotted var(--muted); cursor: help; }
+  .md-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--rule); border-left: 3px solid var(--navy);
+    box-shadow: 0 8px 22px rgba(11,37,69,.14); padding: 9px 12px; font-size: .8rem; color: #1c2733; max-width: 340px; opacity: 0;
+    transition: opacity .1s; z-index: 99999; line-height: 1.4; }
+  .md-tip b { font-size: .9rem; color: var(--navy); }
+  .md-tip .tip-sub { display: block; color: var(--muted); font-size: .76rem; margin: 1px 0 5px; }
+  .md-tip .tip-h { margin-top: 6px; font-weight: 700; color: var(--navy); font-size: .76rem; }
+  .md-tip .tip-item { margin-top: 4px; padding-left: 8px; border-left: 2px solid var(--line); }
+  .md-tip .dg { color: var(--muted); font-size: .72rem; }
+  .md-tip .role { color: #33465b; font-size: .76rem; }
+  @media (max-width: 700px) { #etc-dash { padding: 8px; } .map-wrapper { height: 320px; } }
 </style>
 </head>
 <body>
-
 <div id="etc-dash">
   <div class="md-card" id="md-team-card">
-    <h3>ETC Lab team &amp; alumni around the world</h3>
-    <div class="sub" id="md-team-sub"></div>
-    <div class="md-chips" id="md-team-chips"></div>
-    <div class="md-legend" id="md-team-leg"></div>
+    <div class="md-top"><div class="md-sum" id="md-sum"></div><div class="md-layers" id="md-layers"></div></div>
     <div class="map-wrapper">
-      <svg id="md-team" viewBox="0 0 960 470" role="img" aria-label="World map of ETC Lab alumni and team around the world"></svg>
+      <svg id="md-team" viewBox="0 0 960 470" role="img" aria-label="World map of ETC Lab alumni"></svg>
       <div class="map-scale-badge" id="md-team-scale">1.0x</div>
       <div class="map-zoom-controls" id="md-team-controls">
         <button type="button" class="btn-zoom-in" title="Zoom in">+</button>
         <button type="button" class="btn-zoom-out" title="Zoom out">&minus;</button>
-        <button type="button" class="btn-zoom-reset" title="Reset map view">&#x21bb;</button>
+        <button type="button" class="btn-zoom-reset" title="Reset view">&#x21bb;</button>
         <button type="button" class="btn-zoom-fs" title="Fullscreen">&#x26F6;</button>
       </div>
     </div>
+    <div class="md-foot" id="md-foot"></div>
   </div>
   <div class="md-tip" id="md-tip"></div>
 </div>
-
+<script src="../js/data-lab.js"></script>
+<script src="../js/data-records.js"></script>
 <script>
 (function(){
 var CENT = {"100":[541,138],"104":[733,206],"108":[560,281],"112":[544,106],"116":[759,231],"120":[514,253],"124":[263,91],"140":[534,250],"144":[695,247],"148":[529,223],"152":[301,382],"156":[739,156],"158":[795,197],"170":[285,259],"178":[521,273],"180":[543,280],"188":[256,240],"191":[520,131],"192":[273,204],"196":[563,162],"203":[516,117],"204":[486,241],"208":[501,98],"214":[295,212],"218":[270,275],"222":[244,228],"226":[508,266],"231":[586,244],"232":[582,223],"233":[537,91],"238":[342,431],"242":[949,326],"246":[535,75],"250":[486,126],"260":[644,423],"262":[593,234],"266":[511,273],"268":[586,140],"270":[439,229],"275":[570,171],"276":[504,113],"288":[477,246],"300":[536,149],"304":[398,51],"320":[241,222],"324":[451,238],"328":[322,256],"332":[289,212],"340":[251,225],"348":[526,124],"352":[441,73],"356":[688,200],"360":[785,272],"364":[618,170],"368":[591,168],"372":[462,106],"376":[569,173],"380":[510,136],"384":[465,247],"388":[276,214],"392":[823,159],"398":[639,121],"400":[574,174],"404":[581,269],"408":[794,146],"410":[800,158],"414":[602,180],"417":[663,142],"418":[753,214],"422":[571,165],"426":[552,363],"428":[536,96],"430":[455,251],"434":[527,187],"440":[534,100],"442":[494,117],"450":[603,331],"454":[571,311],"458":[787,260],"466":[471,217],"478":[453,208],"484":[214,196],"496":[726,125],"498":[548,124],"499":[527,138],"504":[458,178],"508":[574,324],"512":[627,207],"516":[525,339],"524":[696,183],"528":[493,109],"540":[914,337],"548":[922,318],"554":[893,407],"558":[254,231],"562":[504,217],"566":[501,241],"578":[506,75],"586":[657,178],"591":[266,244],"598":[866,291],"600":[328,343],"604":[282,299],"608":[802,222],"616":[525,110],"620":[460,148],"624":[440,233],"626":[816,298],"630":[305,214],"634":[613,192],"642":[540,128],"643":[680,70],"646":[560,277],"682":[596,196],"686":[442,226],"688":[530,133],"694":[449,244],"703":[526,120],"704":[761,219],"705":[516,128],"706":[602,256],"710":[545,361],"716":[558,329],"724":[471,145],"728":[561,248],"729":[559,221],"732":[448,195],"740":[330,258],"748":[561,353],"752":[515,80],"756":[499,126],"760":[577,162],"762":[656,151],"764":[748,224],"768":[483,245],"780":[317,238],"784":[621,197],"788":[504,165],"792":[568,149],"795":[627,149],"800":[567,267],"804":[554,118],"807":[533,141],"818":[557,189],"826":[474,105],"834":[573,290],"840":[236,147],"854":[475,233],"858":[338,373],"860":[635,141],"862":[303,249],"887":[606,221],"894":[554,312],"032":[317,378],"044":[277,195],"076":[338,304],"068":[309,323],"084":[246,217],"072":[542,339],"024":[527,309],"012":[487,183],"050":[715,197],"064":[714,186],"004":[647,166],"051":[591,146],"040":[513,123],"008":[529,143],"056":[491,114],"090":[905,295],"036":[828,350],"031":[598,146],"096":[787,256],"010":[620,516],"070":[523,134]};   /* projected country centroids by ISO numeric */
@@ -328,7 +95,7 @@ function el(tag, attrs, parent, text){
 
 function showTip(evt, html, accentColor){
   tip.innerHTML = html;
-  tip.style.borderLeftColor = accentColor || "var(--navy)";
+  tip.style.borderLeftColor = accentColor || "#0b2545";
   tip.style.opacity = 1;
   var r = root.getBoundingClientRect();
   var x = evt.clientX - r.left + 16;
@@ -364,418 +131,169 @@ function proj(lon, lat){
   ];
 }
 
-var TEAMG = [
-  ["grad", "Alumni — Graduate Studies & Academia", "#00A6AA"],
-  ["career", "Alumni — Industry & Global Careers", "#F09021"],
-  ["current", "Current Team & ITB Cohort", "#6E9E2A"]
-];
-var teamSel = { grad: 1, career: 1, current: 1 };
 
-// Dispersed locations for all alumni cities around the world and across Indonesia
-var CITY_LOCATIONS = {
-  // Japan (spread across Tokyo, Sayama, Osaka)
-  "tokyo":       { name: "Tokyo, Japan", lon: 139.76, lat: 35.70, country: "Japan" },
-  "sayama":      { name: "Sayama / Tochigi, Japan (Honda)", lon: 139.41, lat: 35.85, country: "Japan" },
-  "osaka":       { name: "Osaka, Japan (Nakakin)", lon: 135.50, lat: 34.69, country: "Japan" },
-
-  // Middle East
-  "thuwal":      { name: "Thuwal, Saudi Arabia (KAUST)", lon: 39.10, lat: 22.31, country: "Saudi Arabia" },
-  "abudhabi":    { name: "Abu Dhabi, UAE (Khalifa University)", lon: 54.37, lat: 24.45, country: "United Arab Emirates" },
-
-  // Europe
-  "london":      { name: "London, UK (Queen Mary Univ.)", lon: -0.12, lat: 51.50, country: "United Kingdom" },
-  "paris":       { name: "Paris, France (EMJM DENSYS)", lon: 2.35, lat: 48.85, country: "France" },
-  "stockholm":   { name: "Stockholm, Sweden (EMJM KTH)", lon: 18.06, lat: 59.33, country: "Sweden" },
-  "toulouse":    { name: "Toulouse / France (EMJM Multiphase)", lon: 1.44, lat: 43.60, country: "France" },
-  "florence":    { name: "Genoa / Florence, Italy (EMJM)", lon: 8.93, lat: 44.40, country: "Italy" },
-  "darmstadt":   { name: "Darmstadt / Frankfurt, Germany (EMJM)", lon: 8.65, lat: 49.87, country: "Germany" },
-
-  // East Asia
-  "changwon":    { name: "Changwon / Seoul, South Korea (BHI)", lon: 128.68, lat: 35.22, country: "South Korea" },
-  "taichung":    { name: "Taichung, Taiwan (Micron Technology)", lon: 120.67, lat: 24.14, country: "Taiwan" },
-
-  // Indonesia
-  "bandung":     { name: "Bandung (ETC Lab, FTMD ITB)", lon: 107.6107, lat: -6.8915, country: "Indonesia" },
-  "jakarta":     { name: "Jakarta (BCG, AWS, Halliburton, Digital Edge, Synergy)", lon: 106.82, lat: -6.21, country: "Indonesia" },
-  "surabaya":    { name: "Surabaya (PPNS)", lon: 112.79, lat: -7.28, country: "Indonesia" },
-  "suralaya":    { name: "Cilegon / Suralaya (PLN IP Suralaya)", lon: 106.03, lat: -5.89, country: "Indonesia" },
-  "jepara":      { name: "Jepara (PLN Tanjung Jati B)", lon: 110.74, lat: -6.44, country: "Indonesia" },
-  "bengkulu":    { name: "Bengkulu (PLN IP Bengkulu)", lon: 102.26, lat: -3.80, country: "Indonesia" },
-  "balikpapan":  { name: "Balikpapan (PLN UIP Kalbagtim)", lon: 116.83, lat: -1.27, country: "Indonesia" },
-  "gorontalo":   { name: "Gorontalo (PLN NP Gorontalo)", lon: 123.06, lat: 0.54, country: "Indonesia" }
+/* ===== Data: the same alumni records as the directory (assets/js/data-records.js)
+   + approved updates from the alumni form (Google Sheet, ETC.lab.alumniScript). ===== */
+var E = window.ETC || {}, LAB = E.lab || {};
+function LNG(){ try { return parent.document.documentElement.getAttribute("data-lang") || "en"; } catch (e) { return "en"; } }
+var TXT = {
+  en: { study: "Graduate study & academia", career: "Industry & energy sector", team: "Current team", sum: "<b>{n}</b> alumni located in {c} cities, {k} countries",
+        notyet: "{u} alumni are not on the map yet.", upd: "Update your info", hint: "Scroll or pinch to zoom, drag to pan.", al: " alumni",
+        earlier: "Earlier stop", hub: "ETC Lab, FTMD ITB (Bandung)", pi: "Principal Investigator", S3: "PhD students", S2: "MSc students", S1: "BSc students", bdg: "Alumni in Bandung" },
+  id: { study: "Studi lanjut & akademisi", career: "Industri & sektor energi", team: "Tim saat ini", sum: "<b>{n}</b> alumni tercatat di {c} kota, {k} negara",
+        notyet: "{u} alumni belum ada di peta.", upd: "Perbarui data Anda", hint: "Gulir atau cubit untuk zoom, seret untuk menggeser.", al: " alumni",
+        earlier: "Persinggahan sebelumnya", hub: "ETC Lab, FTMD ITB (Bandung)", pi: "Ketua Peneliti", S3: "Mahasiswa S3", S2: "Mahasiswa S2", S1: "Mahasiswa S1", bdg: "Alumni di Bandung" },
+  ja: { study: "大学院進学・アカデミア", career: "産業・エネルギー分野", team: "現メンバー", sum: "修了生<b>{n}</b>名 · {c}都市 · {k}か国",
+        notyet: "{u}名の修了生はまだ地図に表示されていません。", upd: "近況を更新", hint: "スクロール／ピンチで拡大、ドラッグで移動。", al: "名",
+        earlier: "以前の滞在地", hub: "ETC研究室（ITB・バンドン）", pi: "研究代表者", S3: "博士課程", S2: "修士課程", S1: "学部", bdg: "バンドン在住の修了生" }
 };
-
-// Detailed Alumni roster categorized by dispersed City Node
-var CITY_ROSTER = {
-  "tokyo": {
-    grad: [
-      { name: "Azaria Ahmad Haykal", deg: "MSc '24", role: "PhD Student — The University of Tokyo, Japan", thesis: "Effect of Ammonia Injection Location on Coal-Ammonia Co-firing in a 1000 MWe USC Boiler" },
-      { name: "Dr.Eng. Firman Bagja Juangsa", deg: "PI (BSc '08 ITB)", role: "M.Eng ('16) & Dr.Eng ('19) Alumni — Tokyo Institute of Technology", thesis: "Thermodynamics, Nanoscale Heat Transfer & Sustainable Energy Systems" }
-    ],
-    career: [
-      { name: "Dr.Eng. Firman Bagja Juangsa", deg: "PI (BSc '08 ITB)", role: "Former Engineer — Toshiba Corporation, Tokyo, Japan", thesis: "Power & Energy Systems Engineering" }
-    ]
-  },
-  "sayama": {
-    career: [
-      { name: "Hyuga Ammar Fariz", deg: "BSc '24", role: "Engineer — Honda Motor Co., Ltd., Japan", thesis: "Dynamic Simulation of Coal-Fired Power Plant Flexibilization by Feedwater Repowering" }
-    ]
-  },
-  "osaka": {
-    career: [
-      { name: "Nauval Rifky", deg: "BSc '24", role: "Engineer — Nakakin Co., Ltd., Japan", thesis: "Numerical Analysis of Premixed Ammonia-Air-Hydrogen Combustion in a Coflow Burner" }
-    ]
-  },
-  "thuwal": {
-    grad: [
-      { name: "Fakhrianda Aswin Luthfia Zufar", deg: "BSc '25", role: "MSc/PhD Student — KAUST (King Abdullah Univ. of Science & Technology)", thesis: "Experimental & Numerical Investigation of N₂O and NO₂ Effects on Ignition Delay Time in Lean H₂ Combustion" }
-    ]
-  },
-  "abudhabi": {
-    grad: [
-      { name: "Teuku Nilnal Lyusi Nashtam", deg: "BSc '24, MSc '25", role: "PhD Student — Khalifa University, Abu Dhabi, UAE", thesis: "Stability Limits and NO Emissions of Swirl-Premixed Partially Cracked Ammonia-Air Flames" },
-      { name: "Fachriza Afif Ma'ani", deg: "BSc '23", role: "PhD Student — Khalifa University, Abu Dhabi, UAE", thesis: "Numerical Study of the Combustion of an NH₃-H₂-N₂-Air Mixture from Partial Ammonia Decomposition" }
-    ]
-  },
-  "london": {
-    grad: [
-      { name: "Brian Primana Agung", deg: "BSc '23", role: "MSc Student — Queen Mary University of London, UK", thesis: "Analysis of the Characteristics of a Combined Cycle Gas Turbine with Natural Gas and Hydrogen" }
-    ]
-  },
-  "paris": {
-    grad: [
-      { name: "Matthew Justin Lesmana", deg: "BSc '24", role: "MSc Student — EMJM Decentralised Smart Energy Systems (France & Sweden)", thesis: "Fly Ash Utilization in Mineral Carbonation for CO₂ Capture Application: Experimental & Economic Analysis" }
-    ]
-  },
-  "stockholm": {
-    grad: [
-      { name: "Matthew Justin Lesmana", deg: "BSc '24", role: "MSc Student — EMJM Decentralised Smart Energy Systems (Sweden & France)", thesis: "Fly Ash Utilization in Mineral Carbonation for CO₂ Capture Application" }
-    ]
-  },
-  "toulouse": {
-    grad: [
-      { name: "Gabrielle Maruli Tondi Siahaan", deg: "BSc '24", role: "MSc Student — EMJM Multiphase Program (France, Italy & Germany)", thesis: "Large Eddy Simulation of Partial O₂-H₂ Combustion with Steam Dilution in a Multiple Jet Cluster" }
-    ]
-  },
-  "florence": {
-    grad: [
-      { name: "Gabrielle Maruli Tondi Siahaan", deg: "BSc '24", role: "MSc Student — EMJM Multiphase Program (France, Italy & Germany)", thesis: "Large Eddy Simulation of Partial O₂-H₂ Combustion with Steam Dilution" }
-    ]
-  },
-  "darmstadt": {
-    grad: [
-      { name: "Gabrielle Maruli Tondi Siahaan", deg: "BSc '24", role: "MSc Student — EMJM Multiphase Program (France, Italy & Germany)", thesis: "Large Eddy Simulation of Partial O₂-H₂ Combustion with Steam Dilution" }
-    ]
-  },
-  "changwon": {
-    career: [
-      { name: "Ruth Ajie Widyaseno Putra", deg: "BSc '24", role: "Engineer — BHI Co., Ltd., South Korea", thesis: "Modeling the Integration of Thermal Energy Storage for Increasing Coal-Fired Power Plant Flexibility" }
-    ]
-  },
-  "taichung": {
-    career: [
-      { name: "Arkaan Rasyad Usman", deg: "BSc '25", role: "Engineer — Micron Technology, Taiwan", thesis: "Experimental Analysis and Thermodynamics of Mineral Carbonation for Carbon Capture from Flue Gas" }
-    ]
-  },
-  "bandung": {
-    grad: [
-      { name: "Roby Pratama Sitepu", deg: "BSc '25, MSc '26", role: "PhD Student & MSc Graduate — ETC Lab, FTMD ITB", thesis: "Optimization Design of a Hydrogen-Fueled Micro Gas Turbine Combustor Using CFD & Surrogate Modeling" },
-      { name: "Timotius Dimas Narendra Basoeki", deg: "BSc '25, MSc '26", role: "MSc Graduate — ETC Lab, FTMD ITB", thesis: "Performance Analysis of Indonesian Natural Ore Based Oxygen Carriers in Biomass 3-Reactor Chemical Looping" },
-      { name: "Pasha Firmansyah Argadinata", deg: "BSc '24, MSc '25", role: "MSc Graduate — ETC Lab, FTMD ITB", thesis: "Numerical Study of Ammonia-Coal Co-Firing Using Detailed Kinetic Mechanisms" },
-      { name: "Alvian Rico Ristian", deg: "BSc '24, MSc '25", role: "MSc Graduate — ETC Lab, FTMD ITB", thesis: "Numerical Study of Flue Gas Recirculation Impacts on Coal-Ammonia Co-Firing in a Subcritical Boiler" },
-      { name: "Fahrizki Nurdia Putra Pakaya", deg: "BSc '24, MSc '25", role: "MSc Graduate — ETC Lab, FTMD ITB", thesis: "Performance Analysis of Oxygen Carrier for Chemical Looping H₂ Production" }
-    ],
-    career: [
-      { name: "Eddy Fauzi Effendi", deg: "MSc '25", role: "PT PLN Enjiniring, Divisi Energi dan Pembangkit, Bandung", thesis: "Impact of Additive Composition on Slagging in Boiler PLTU Tanjung Jati B" },
-      { name: "Alif Addamaghany Kurniawan", deg: "BSc '25", role: "Engineer — PT. Perminas", thesis: "Non-thermal Plasma-Assisted Methane-Air Diffusion Combustion" }
-    ],
-    current: [
-      { name: "Dr.Eng. Firman Bagja Juangsa", deg: "Principal Investigator", role: "Assistant Professor — FTMD ITB", thesis: "Thermal Science & Engineering Research Group" },
-      { name: "4 Ph.D. Students (Aktif)", deg: "PhD Cohort", role: "Adi Prismantoko, Ratna Dian Nabila, Roby Pratama Sitepu, Ika Yuliani", thesis: "NH₃/Coal Co-Firing, Optical CVCC Combustion, H₂ Micro Gas Turbine, H₂-NG Gas Engine" },
-      { name: "4 M.Sc. Students (Aktif)", deg: "MSc Cohort", role: "Muhammad Rusyda Hafizh Ghifari, Wahyu Fitri Yanto, Alfian Satria Nugraha, Fakih Rafi Bilal Asadel", thesis: "NH₃ Co-Firing, Mineral Carbonation CO₂ Mitigation, FT-SPK SAF H₂ Modelling" },
-      { name: "11 B.Sc. Students (Aktif)", deg: "BSc Cohort", role: "Jeremy Parulian Situmorang, Daffa Asyhada Bilyast, Khanza Adelia, Muhamad Rafli Parindang, Rafi Renardi Hariyo, Tristan Muhammad Dipa Abyasa, Dave Gottlieb Sungkono, I Gusti Made Gde Atmaja Susila, Erick Proid Marta, Fattan Artha Maulana, Andrew Colie", thesis: "H₂O₂-Assisted NH₃/H₂ Flame, Chemical Looping, Turquoise H₂ Methane Pyrolysis, Plasma NH₃, CFB Boiler" },
-      { name: "16 Graduating MSc & BSc Cohort", deg: "2025–2026", role: "Aris R.K., Saifudin N., Ferry H.P., Rezadha A., Khoeril W., M. Alwi H., Isaac C., Lanang Z.I., Riza A.B., M. Abdunnafi A., Rafael A.R.P., Dylan A., Inggar P., Ali Z.A., M. Izzul Haq, Irham I.M.", thesis: "ORC, B40 Locomotive, Microalgae Co-Firing, High-Pressure NH₃/H₂ Jet Flame, Dual-Fuel H₂ Diesel, Turquoise H₂" }
-    ]
-  },
-  "jakarta": {
-    career: [
-      { name: "Afgan Rosa Megantara", deg: "BSc '24", role: "Associate — Boston Consulting Group (BCG), Indonesia", thesis: "Calcium Looping in Cement Industry" },
-      { name: "Muhammad Akif Miftahun Najakhi", deg: "BSc '23", role: "Professional — Amazon Web Services (AWS), Indonesia", thesis: "H₂ Co-Firing in F-Class Gas Turbine" },
-      { name: "Andry Noer", deg: "BSc '24", role: "Engineer — Halliburton, Indonesia", thesis: "Three-Reactor Chemical Looping System" },
-      { name: "Reyhan Fanny Pratama", deg: "BSc '25", role: "Engineer — AFRY", thesis: "Biomass Gasification Co-Firing" },
-      { name: "Fahrizki Nurdia Putra Pakaya", deg: "MSc '25", role: "Engineer — Princeton Digital Group (PDG)", thesis: "Chemical Looping H₂ Production" },
-      { name: "Aldwin Winata Harjono", deg: "BSc '25", role: "Project Engineer — Digital Edge Indonesia", thesis: "LES Cold Flow Chemical Looping" },
-      { name: "Firah Abdullah Lubis", deg: "BSc '24", role: "Engineer — Synergy Engineering, Indonesia", thesis: "CO₂ Capture by NH₄OH/KOH Solution" },
-      { name: "Rafif Nova Pratama", deg: "BSc '24", role: "Engineer — Future Pipe Industries, Indonesia", thesis: "Numerical Simulation of Three-Reactor Chemical Looping" },
-      { name: "Naufal Zaki Labib Zuhair", deg: "BSc '24", role: "Engineer — Afrogreen Build, Indonesia", thesis: "Lab-Scale Three-Reactor Chemical Looping" },
-      { name: "Dwi Budi Suyanto", deg: "MSc '25", role: "PT PLN (Persero) Unit Pusat Manajemen Proyek, Jakarta", thesis: "Ammonia Co-Firing in Spark Ignition Engine" },
-      { name: "Hadits Shofar Fauzi", deg: "MSc '25", role: "PT PLN (Persero)", thesis: "Gas Turbine Combustor for Hydrogen Co-firing" }
-    ]
-  },
-  "surabaya": {
-    grad: [
-      { name: "Parman", deg: "MSc '24", role: "Lecturer — Politeknik Perkapalan Negeri Surabaya (PPNS)", thesis: "Green Hydrogen Production Using Solar Power Plants in Lombok" }
-    ]
-  },
-  "suralaya": {
-    career: [
-      { name: "Anggi Riyo Prambudi", deg: "MSc '25", role: "PT PLN Indonesia Power UBP Suralaya, Banten", thesis: "Ammonia Storage and Supply System for Co-firing at Suralaya Power Plant" }
-    ]
-  },
-  "jepara": {
-    career: [
-      { name: "Teuku Reza Maulana Fasya", deg: "MSc '25", role: "PT PLN (Persero) Unit Induk Pembangkitan Tanjung Jati B, Jepara", thesis: "Slagging Behavior in Tangential Boiler Tanjung Jati B Unit 3" }
-    ]
-  },
-  "bengkulu": {
-    career: [
-      { name: "Ervin Dwi Saputro", deg: "MSc '25", role: "PT PLN Indonesia Power UBP Bengkulu", thesis: "Green Hydrogen Production at Musi Hydropower Plant" }
-    ]
-  },
-  "balikpapan": {
-    career: [
-      { name: "Fajar Rahmat Sihotang", deg: "MSc '25", role: "PT PLN (Persero) UIP Kalimantan Bagian Timur, Balikpapan", thesis: "Thermodynamic Simulation of Hydrogen Co-Firing in Gas Turbine" }
-    ]
-  },
-  "gorontalo": {
-    career: [
-      { name: "Raymond Nicholas Silalahi", deg: "MSc '25", role: "PT PLN Nusantara Power UP Gorontalo", thesis: "Hydrogen Cofiring in Aeroderivative Gas Turbine" }
-    ]
-  }
-};
-
-var TEAM_ROUTES = [
-  { group: "grad", from: "bandung", to: "tokyo", count: 2, label: "Studi Pascasarjana (M.Eng / PhD) di Tokyo Tech & The University of Tokyo" },
-  { group: "career", from: "bandung", to: "tokyo", count: 1, label: "Karier Industri di Tokyo (Toshiba Corp.)" },
-  { group: "career", from: "bandung", to: "sayama", count: 1, label: "Karier Industri Otomotif di Sayama / Tochigi (Honda Motor Co., Ltd.)" },
-  { group: "career", from: "bandung", to: "osaka", count: 1, label: "Karier Industri Mesin di Osaka (Nakakin Co., Ltd.)" },
-  { group: "grad", from: "bandung", to: "thuwal", count: 1, label: "Studi MSc/PhD di King Abdullah University of Science and Technology (KAUST)" },
-  { group: "grad", from: "bandung", to: "abudhabi", count: 2, label: "Studi Doktoral (PhD) di Khalifa University, Abu Dhabi" },
-  { group: "grad", from: "bandung", to: "london", count: 1, label: "Studi MSc di Queen Mary University of London, Inggris" },
-  { group: "grad", from: "bandung", via: "paris", to: "stockholm", count: 1, label: "Erasmus Mundus Joint Master (EMJM DENSYS): Indonesia → Prancis → Swedia" },
-  { group: "grad", from: "bandung", via: "toulouse", to: "florence", count: 1, label: "Erasmus Mundus Joint Master (EMJM Multiphase): Indonesia → Prancis → Italia → Jerman" },
-  { group: "grad", from: "bandung", via: "florence", to: "darmstadt", count: 1, label: "Erasmus Mundus Joint Master (EMJM Multiphase): Rute Jerman" },
-  { group: "career", from: "bandung", to: "changwon", count: 1, label: "Karier Industri Boiler & Pembangkit di Changwon, Korea Selatan (BHI Co., Ltd.)" },
-  { group: "career", from: "bandung", to: "taichung", count: 1, label: "Karier Industri Semikonduktor di Taichung, Taiwan (Micron Technology)" },
-  { group: "grad", from: "bandung", to: "surabaya", count: 1, label: "Dosen & Akademisi di Politeknik Perkapalan Negeri Surabaya (PPNS)" },
-  { group: "career", from: "bandung", to: "jakarta", count: 11, label: "Karier Industri Multinasional & BUMN di Jakarta (BCG, AWS, Halliburton, PLN, PDG, dll.)" },
-  { group: "career", from: "bandung", to: "suralaya", count: 1, label: "Karier Pembangkit di PLN IP Suralaya, Banten" },
-  { group: "career", from: "bandung", to: "jepara", count: 1, label: "Karier Pembangkit di PLN Tanjung Jati B, Jepara" },
-  { group: "career", from: "bandung", to: "bengkulu", count: 1, label: "Karier di PLN IP Bengkulu" },
-  { group: "career", from: "bandung", to: "balikpapan", count: 1, label: "Karier di PLN UIP Kalimantan Bagian Timur, Balikpapan" },
-  { group: "career", from: "bandung", to: "gorontalo", count: 1, label: "Karier di PLN NP UP Gorontalo" }
-];
-
-var currentZoomScale = 1;
-var teamNodes = [];
-var teamArcs = [];
-var hubElements = [];
-
-function buildTeamTip(cityKey, activeCounts){
-  var city = CITY_LOCATIONS[cityKey];
-  var roster = CITY_ROSTER[cityKey] || {};
-  var h = "<b>" + (city ? city.name : cityKey) + "</b>";
-
-  var badges = [];
-  TEAMG.forEach(function(g){
-    if(activeCounts[g[0]]){
-      badges.push('<span style="color:' + g[2] + ';font-weight:600">&#9679; ' + g[1] + ': ' + activeCounts[g[0]] + '</span>');
-    }
-  });
-  if(badges.length) h += '<span class="tip-sub">' + badges.join(" &nbsp;&bull;&nbsp; ") + '</span>';
-
-  TEAMG.forEach(function(g){
-    var gid = g[0], col = g[2];
-    if(!teamSel[gid] || !roster[gid] || !roster[gid].length) return;
-    roster[gid].forEach(function(m){
-      h += '<div class="tip-item" style="border-left-color:' + col + '">' +
-        '<b>' + m.name + '</b> <span style="color:var(--muted)">(' + m.deg + ')</span><br>' +
-        '<span class="role" style="color:' + col + '">' + m.role + '</span>' +
-        (m.thesis ? '<div class="thesis">' + m.thesis + '</div>' : '') +
-      '</div>';
-    });
-  });
-  return h;
+function t(k, o){ var s = (TXT[LNG()] || TXT.en)[k] || TXT.en[k] || k; for (var x in (o || {})) s = s.replace("{" + x + "}", o[x]); return s; }
+var COL = { study: "#1565c0", career: "#c8590e", team: "#0b2545" };
+var sel = { study: 1, career: 1, team: 1 };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function slug(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+var NAME2NUM = {}; Object.keys(ISO).forEach(function(k){ NAME2NUM[ISO[k][1].toLowerCase()] = ISO[k][0]; });
+var ALIAS = { "usa": "united states", "us": "united states", "united states of america": "united states", "uk": "united kingdom", "england": "united kingdom",
+  "korea": "south korea", "republic of korea": "south korea", "uae": "united arab emirates", "the netherlands": "netherlands", "holland": "netherlands",
+  "deutschland": "germany", "nippon": "japan", "jepang": "japan", "korea selatan": "south korea", "jerman": "germany", "belanda": "netherlands",
+  "inggris": "united kingdom", "prancis": "france", "perancis": "france", "italia": "italy", "swedia": "sweden", "amerika serikat": "united states",
+  "arab saudi": "saudi arabia", "uni emirat arab": "united arab emirates", "tiongkok": "china", "australia": "australia" };
+function cnum(country){ var c = String(country || "").trim().toLowerCase(); c = ALIAS[c] || c; return NAME2NUM[c] || ""; }
+function place(city, country, lat, lon){
+  if (lat !== "" && lon !== "" && lat != null && lon != null && isFinite(+lat) && isFinite(+lon) && Math.abs(+lat) <= 90) return proj(+lon, +lat);
+  var P = E.places || {}, key = (city + "|" + country).toLowerCase();
+  for (var k in P) if (k.toLowerCase() === key) return proj(P[k][0], P[k][1]);
+  var cn = cnum(country); return cn && CENT[cn] ? CENT[cn].slice() : null;
 }
-
-function renderTeam(){
-  var chips = document.getElementById("md-team-chips");
-  chips.innerHTML = "";
-  TEAMG.forEach(function(g){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = teamSel[g[0]] ? "on" : "";
-    b.style.cssText = teamSel[g[0]] ? "background:" + g[2] + ";border-color:" + g[2] : "";
-    b.innerHTML = g[1];
-    b.onclick = function(){
-      teamSel[g[0]] = teamSel[g[0]] ? 0 : 1;
-      if(!TEAMG.some(function(x){ return teamSel[x[0]]; })) teamSel[g[0]] = 1;
-      renderTeam();
-    };
-    chips.appendChild(b);
+function people(){
+  var map = {}, list = [], now = E.alumniNow || {}, upd = E._alumniUpdates || {};
+  (E.alumni || []).forEach(function(a){ var id = slug(a.name), p = map[id]; if (!p) { p = map[id] = { id: id, name: a.name, theses: [] }; list.push(p); } p.theses.push(a); });
+  Object.keys(upd).forEach(function(id){ var x = upd[id]; if (map[id] || !x.name) return; var p = map[id] = { id: id, name: String(x.name), theses: x.degree ? [{ degree: x.degree, year: x.year }] : [] }; list.push(p); });
+  list.forEach(function(p){
+    p.theses.sort(function(a, b){ return (b.year - a.year) || (a.degree === "MSc" ? -1 : 1); });
+    var n = {}, a = now[p.id] || {}, b = upd[p.id] || {};
+    Object.keys(a).forEach(function(k){ n[k] = a[k]; });
+    Object.keys(b).forEach(function(k){ if (b[k] !== "" && b[k] != null) n[k] = b[k]; });
+    p.now = n;
   });
+  return list;
+}
+function degs(p){ return p.theses.map(function(t){ return t.degree + " '" + String(t.year).slice(2); }).join(", "); }
+function item(p){ var n = p.now; return '<div class="tip-item"><b style="font-size:.8rem">' + esc(p.name) + '</b> <span class="dg">' + esc(degs(p)) + '</span>' +
+  ((n.role || n.org) ? '<div class="role">' + esc([n.role, n.org].filter(Boolean).join(", ")) + "</div>" : "") + "</div>"; }
 
+/* ===== Drawing ===== */
+var nodes = [], labels = [], curScale = 1;
+function qseg(a, b, bend){ var dx = b[0] - a[0], dy = b[1] - a[1]; return " Q" + ((a[0] + b[0]) / 2 - dy * bend).toFixed(1) + "," + ((a[1] + b[1]) / 2 + dx * bend).toFixed(1) + " " + b[0].toFixed(1) + "," + b[1].toFixed(1); }
+function render(){
   var svg = document.getElementById("md-team");
-  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  nodes = []; labels = [];
+  var P = people(), groups = {}, order = [], unknown = [], has = {}, nLoc = 0, cities = {}, countries = {}, bandung = [];
+  P.forEach(function(p){
+    var n = p.now;
+    if (!n.city) { unknown.push(p); return; }
+    var xy = place(n.city, n.country || "", n.lat, n.lon);
+    if (!xy) { unknown.push(p); return; }
+    var L = (n.sector === "study" || n.sector === "academia") ? "study" : "career";
+    var key = (n.city + "|" + (n.country || "")).toLowerCase();
+    nLoc++; cities[key] = 1; var cn = cnum(n.country); if (cn) { has[cn] = 1; countries[cn] = 1; }
+    if (/^bandung\|/.test(key)) { bandung.push(p); return; }
+    var g = groups[key]; if (!g) { g = groups[key] = { city: n.city, country: n.country || "", xy: xy, study: [], career: [] }; order.push(g); }
+    g[L].push(p);
+  });
+  var gm = el("g", {}, svg);
+  MAP.forEach(function(c){ el("path", { d: c[1], "class": "country" + (has[c[0]] ? " has" : "") + (c[0] === "360" ? " home" : "") }, gm); });
+  var ga = el("g", {}, svg), gb = el("g", {}, svg), gl = el("g", {}, svg);
+  var hub = proj(HUB[0], HUB[1]);
 
-  teamNodes = [];
-  teamArcs = [];
-  hubElements = [];
-
-  // Calculate counts per city
-  var perCity = {}, totCity = {};
-  Object.keys(CITY_ROSTER).forEach(function(cKey){
-    var roster = CITY_ROSTER[cKey];
-    TEAMG.forEach(function(g){
-      if(!teamSel[g[0]]) return;
-      var count = roster[g[0]] ? roster[g[0]].length : 0;
-      if(count > 0){
-        (perCity[cKey] = perCity[cKey] || {})[g[0]] = count;
-        totCity[cKey] = (totCity[cKey] || 0) + count;
+  /* arcs from the lab to each city, and dashed routes for joint programmes */
+  order.forEach(function(g){
+    ["study", "career"].forEach(function(L){
+      if (!sel[L] || !g[L].length) return;
+      var direct = g[L].filter(function(p){ return !(p.now.path && p.now.path.length); });
+      if (direct.length) {
+        var d = "M" + hub[0].toFixed(1) + "," + hub[1].toFixed(1) + qseg(hub, g.xy, L === "career" ? -0.2 : 0.2);
+        var w = Math.min(3.2, 1.1 + direct.length * 0.3);
+        var line = el("path", { d: d, fill: "none", stroke: COL[L], "stroke-width": w, "stroke-opacity": 0.5, "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }, ga);
+        var hit = el("path", { d: d, fill: "none", stroke: "transparent", "stroke-width": 9, "class": "hit", "vector-effect": "non-scaling-stroke" }, ga);
+        hover(hit, "<b>Bandung &rarr; " + esc(g.city) + ", " + esc(g.country) + '</b><span class="tip-sub">' + t(L) + " · " + direct.length + t("al") + "</span>" + direct.map(item).join(""), COL[L],
+          function(){ line.setAttribute("stroke-opacity", "0.95"); }, function(){ line.setAttribute("stroke-opacity", "0.5"); });
       }
+      g[L].filter(function(p){ return p.now.path && p.now.path.length; }).forEach(function(p){
+        var stops = p.now.path.map(function(s){ return { name: s[0] + ", " + s[1], xy: place(s[0], s[1]) }; }).filter(function(s){ return s.xy; });
+        var pts = [hub].concat(stops.map(function(s){ return s.xy; })).concat([g.xy]), d = "M" + hub[0].toFixed(1) + "," + hub[1].toFixed(1);
+        for (var i = 1; i < pts.length; i++) d += qseg(pts[i - 1], pts[i], i === 1 ? 0.2 : 0.25);
+        var line = el("path", { d: d, fill: "none", stroke: COL[L], "stroke-width": 1.4, "stroke-opacity": 0.6, "stroke-dasharray": "5 4", "vector-effect": "non-scaling-stroke" }, ga);
+        var html = "<b>" + esc(p.name) + '</b><span class="tip-sub">' + esc([p.now.role, p.now.org].filter(Boolean).join(", ")) + "</span>" +
+          "Bandung &rarr; " + stops.map(function(s){ return esc(s.name); }).join(" &rarr; ") + " &rarr; <b>" + esc(g.city) + "</b>";
+        var hit = el("path", { d: d, fill: "none", stroke: "transparent", "stroke-width": 9, "class": "hit", "vector-effect": "non-scaling-stroke" }, ga);
+        hover(hit, html, COL[L], function(){ line.setAttribute("stroke-opacity", "1"); }, function(){ line.setAttribute("stroke-opacity", "0.6"); });
+        stops.forEach(function(s){
+          var c = el("circle", { cx: s.xy[0], cy: s.xy[1], r: 3, fill: "#fff", stroke: COL[L], "stroke-width": 1.4, "class": "hit" }, gb);
+          nodes.push({ el: c, r: 3, sw: 1.4 });
+          hover(c, "<b>" + esc(s.name) + '</b><span class="tip-sub">' + t("earlier") + "</span>" + item(p), COL[L]);
+        });
+      });
     });
   });
 
-  var gm = el("g", {}, svg);
-  MAP.forEach(function(c){
-    el("path", {
-      d: c[1],
-      class: "country",
-      style: "fill:#ffffff"
-    }, gm);
-  });
-
-  var ga = el("g", {}, svg);
-  var gb = el("g", {}, svg);
-
-  function qseg(a, b, bend){
-    var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.sqrt(dx * dx + dy * dy);
-    return "Q" + ((a[0] + b[0]) / 2 - dy * bend) + "," + ((a[1] + b[1]) / 2 + dx * bend - d * 0.06) + " " + b[0] + "," + b[1];
-  }
-
-  var gcol = {};
-  TEAMG.forEach(function(g){ gcol[g[0]] = g[2]; });
-
-  var activeRoutes = TEAM_ROUTES.filter(function(r){ return teamSel[r.group]; });
-
-  activeRoutes.forEach(function(rt){
-    var cFrom = CITY_LOCATIONS[rt.from], cTo = CITY_LOCATIONS[rt.to];
-    var cVia = rt.via ? CITY_LOCATIONS[rt.via] : null;
-    if(!cFrom || !cTo) return;
-
-    var pFrom = proj(cFrom.lon, cFrom.lat);
-    var pTo = proj(cTo.lon, cTo.lat);
-    var pVia = cVia ? proj(cVia.lon, cVia.lat) : null;
-
-    var bend = rt.group === "career" ? -0.20 : 0.20;
-    var d = "M" + pFrom[0] + "," + pFrom[1] + (pVia ? qseg(pFrom, pVia, 0.18) + qseg(pVia, pTo, 0.18) : qseg(pFrom, pTo, bend));
-    var baseW = Math.min(2.8, 1.2 + rt.count * 0.45);
-    var col = gcol[rt.group];
-
-    var line = el("path", {
-      d: d, fill: "none", stroke: col,
-      "stroke-width": baseW, "stroke-opacity": 0.55, "stroke-linecap": "round",
-      "vector-effect": "non-scaling-stroke"
-    }, ga);
-
-    var hitl = el("path", {
-      d: d, fill: "none", stroke: "transparent", "stroke-width": 8, class: "hit-node"
-    }, ga);
-
-    var grpObj = TEAMG.filter(function(x){ return x[0] === rt.group; })[0];
-    var routeTip = "<b>ETC Lab, ITB (" + cFrom.name + ") &rarr; " + cTo.name + "</b>" +
-      '<span class="tip-sub"><span style="color:' + col + '">&#9679;</span> ' + grpObj[1] + ' (' + rt.count + ' alumni)</span>' +
-      '<div style="font-size:0.75rem;margin-bottom:4px">' + rt.label + '</div>';
-
-    hover(hitl, routeTip, col,
-      function(){ line.setAttribute("stroke-opacity", "0.96"); },
-      function(){ line.setAttribute("stroke-opacity", "0.55"); }
-    );
-
-    teamArcs.push({ el: line, baseW: baseW });
-  });
-
-  // Render individual city nodes
-  Object.keys(totCity).forEach(function(cKey){
-    var city = CITY_LOCATIONS[cKey];
-    if(!city) return;
-    var p = proj(city.lon, city.lat);
-    var parts = TEAMG.filter(function(g){ return perCity[cKey][g[0]]; });
-    var n = parts.length;
-    var rs = parts.map(function(g){ return Math.min(10.5, 3.5 + Math.sqrt(perCity[cKey][g[0]]) * 1.5); });
-    var w = rs.reduce(function(a, r){ return a + 2 * r; }, 0) - (n - 1) * 2;
-    var x = p[0] - w / 2;
-
-    parts.forEach(function(g, i){
-      var r = rs[i];
-      var countVal = perCity[cKey][g[0]];
-      var dot = el("circle", {
-        cx: x + r, cy: p[1], r: r,
-        fill: g[2], "fill-opacity": 0.94, stroke: "#fff", "stroke-width": 1.4,
-        class: "hit-node"
-      }, gb);
-
-      teamNodes.push({ el: dot, baseR: r, baseStroke: 1.4 });
-
-      var hit = el("circle", {
-        cx: x + r, cy: p[1], r: Math.max(r, 6),
-        fill: "transparent", class: "hit-node"
-      }, gb);
-      hover(hit, buildTeamTip(cKey, perCity[cKey]), g[2]);
-      hover(dot, buildTeamTip(cKey, perCity[cKey]), g[2]);
-
+  /* city markers: one dot per category, sized by number of alumni */
+  order.forEach(function(g){
+    var parts = ["study", "career"].filter(function(L){ return sel[L] && g[L].length; });
+    if (!parts.length) return;
+    var rs = parts.map(function(L){ return Math.min(10, 3.4 + Math.sqrt(g[L].length) * 1.6); });
+    var x = g.xy[0] - (rs.reduce(function(a, r){ return a + 2 * r; }, 0) - (parts.length - 1) * 2) / 2;
+    var tipHtml = "<b>" + esc(g.city) + ", " + esc(g.country) + "</b>" + parts.map(function(L){ return '<div class="tip-h" style="color:' + COL[L] + '">' + t(L) + " · " + g[L].length + "</div>" + g[L].map(item).join(""); }).join("");
+    parts.forEach(function(L, i){
+      var r = rs[i], c = el("circle", { cx: x + r, cy: g.xy[1], r: r, fill: COL[L], "fill-opacity": 0.92, stroke: "#fff", "stroke-width": 1.3, "class": "hit" }, gb);
+      nodes.push({ el: c, r: r, sw: 1.3 });
+      hover(c, tipHtml, COL[L]);
       x += 2 * r - 2;
     });
+    var total = parts.reduce(function(a, L){ return a + g[L].length; }, 0);
+    var left = g.xy[0] <= hub[0] && Math.abs(g.xy[1] - hub[1]) < 30 && Math.abs(g.xy[0] - hub[0]) < 40;
+    var x0 = left ? g.xy[0] - (x - g.xy[0]) : x;
+    var lab = el("text", { x: x0, y: g.xy[1] + 3.5, "class": "city-lab", "font-size": 10, "text-anchor": left ? "end" : "start" }, gl, g.city + (total > 1 ? " (" + total + ")" : ""));
+    labels.push({ el: lab, x0: x0, y: g.xy[1], f: 10, always: total >= 3, left: left });
   });
 
-  var hubCity = CITY_LOCATIONS["bandung"];
-  var hub = proj(hubCity.lon, hubCity.lat);
-  var hubRing = el("circle", {
-    cx: hub[0], cy: hub[1], r: 6.5,
-    fill: "#fff", stroke: "#194F6B", "stroke-width": 2.2, class: "hit-node"
-  }, gb);
-  var hubText = el("text", {
-    x: hub[0] + 10, y: hub[1] + 16,
-    class: "lab", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke", "font-size": 11
-  }, gb, "ETC Lab, ITB");
-  hover(hubRing, buildTeamTip("bandung", perCity["bandung"] || {grad:5, career:2, current:36}), "#194F6B");
+  /* the lab in Bandung: current team + alumni based in Bandung */
+  var M = E.members || [], lv = { S3: [], S2: [], S1: [] };
+  M.forEach(function(m){ if (lv[m.level]) lv[m.level].push(m.name); });
+  var hubTip = "<b>" + t("hub") + "</b>" + (sel.team ? '<div class="tip-h">' + t("pi") + '</div><div class="tip-item">' + esc((E.pi && E.pi.name) || "Dr.Eng. Firman Bagja Juangsa") + "</div>" +
+    ["S3", "S2", "S1"].map(function(k){ return lv[k].length ? '<div class="tip-h">' + t(k) + " · " + lv[k].length + '</div><div class="tip-item">' + lv[k].map(esc).join(", ") + "</div>" : ""; }).join("") : "") +
+    (bandung.length && sel.study ? '<div class="tip-h" style="color:' + COL.study + '">' + t("bdg") + "</div>" + bandung.map(item).join("") : "");
+  var hr = sel.team ? 7 : 5.5, ring = el("circle", { cx: hub[0], cy: hub[1], r: hr, fill: sel.team ? COL.team : "#fff", stroke: sel.team ? "#fff" : COL.team, "stroke-width": 2, "class": "hit" }, gb);
+  nodes.push({ el: ring, r: hr, sw: 2 });
+  hover(ring, hubTip, COL.team);
+  var hl = el("text", { x: hub[0] + 10, y: hub[1] + 15, "class": "city-lab", "font-size": 11 }, gl, "ETC Lab, ITB");
+  labels.push({ el: hl, x0: hub[0] + 3, y: hub[1] + 11.5, f: 11, always: true });
 
-  hubElements.push({ el: hubRing, baseR: 6.5, baseStroke: 2.2 }, { el: hubText, baseFont: 11 });
-
-  var totalEntries = Object.keys(totCity).reduce(function(a, k){ return a + totCity[k]; }, 0);
-  var sub = document.getElementById("md-team-sub");
-  sub.innerHTML = totalEntries + " alumni &amp; team members across " + Object.keys(totCity).length + " global cities; dots stay compact on zoom and spread geographically like Google Maps. Each curved line runs from <b>ETC Lab, ITB (Bandung)</b> to destination cities worldwide.";
-
-  document.getElementById("md-team-leg").innerHTML =
-    '<span>Click a category button above to show or hide it</span>' +
-    '<span><i style="background:#fff;border:2.2px solid #194F6B;border-radius:50%"></i>ETC Lab, ITB (Origin Hub)</span>' +
-    '<span style="color:var(--muted);margin-left:auto;font-size:0.76rem"><i style="background:none;width:auto;margin:0">&#128269;</i> Scroll/drag to zoom &amp; pan</span>';
-
-  applyTeamZoomScale(currentZoomScale);
+  /* summary, layer buttons, footer */
+  document.getElementById("md-sum").innerHTML = t("sum", { n: nLoc, c: Object.keys(cities).length, k: Object.keys(countries).length });
+  var lay = document.getElementById("md-layers");
+  lay.innerHTML = ["study", "career", "team"].map(function(L){ return '<button type="button" data-l="' + L + '" aria-pressed="' + (sel[L] ? "true" : "false") + '"><i style="background:' + COL[L] + '"></i>' + t(L) + "</button>"; }).join("");
+  var foot = document.getElementById("md-foot");
+  foot.innerHTML = "<span>" + t("hint") + "</span><span><span class=\"unk\" id=\"md-unk\">" + t("notyet", { u: unknown.length }) + '</span> <a href="../../alumni-update.html" target="_top">' + t("upd") + "</a></span>";
+  hover(document.getElementById("md-unk"), unknown.map(function(p){ return '<div class="tip-item">' + esc(p.name) + ' <span class="dg">' + esc(degs(p)) + (p.now.org ? " · " + esc(p.now.org) : "") + "</span></div>"; }).join(""), "#5a6878");
+  applyZoom(curScale);
 }
-
-function applyTeamZoomScale(scale) {
-  currentZoomScale = scale;
-  var rScale = Math.pow(scale, 0.75);
-  var strokeScale = Math.pow(scale, 0.65);
-
-  teamNodes.forEach(function(item){
-    var newR = Math.max(1.6, item.baseR / rScale);
-    item.el.setAttribute("r", newR.toFixed(2));
-    item.el.setAttribute("stroke-width", Math.max(0.4, item.baseStroke / strokeScale).toFixed(2));
-  });
-
-  hubElements.forEach(function(item){
-    if (item.baseR) {
-      item.el.setAttribute("r", Math.max(2.2, item.baseR / rScale).toFixed(2));
-      item.el.setAttribute("stroke-width", Math.max(0.5, item.baseStroke / strokeScale).toFixed(2));
-    }
-    if (item.baseFont) {
-      item.el.setAttribute("font-size", Math.max(4.5, item.baseFont / Math.pow(scale, 0.55)).toFixed(1));
-    }
+function applyZoom(s){
+  curScale = s;
+  var rs = Math.pow(s, 0.75), ss = Math.pow(s, 0.65), fs = Math.pow(s, 0.85);
+  nodes.forEach(function(n){ n.el.setAttribute("r", Math.max(1.3, n.r / rs).toFixed(2)); n.el.setAttribute("stroke-width", Math.max(0.3, n.sw / ss).toFixed(2)); });
+  labels.forEach(function(l){
+    l.el.setAttribute("font-size", Math.max(2.6, l.f / fs).toFixed(2));
+    l.el.setAttribute("x", (l.x0 + (l.left ? -4 : 4) / rs).toFixed(2));
+    l.el.setAttribute("y", (l.y + 3.5 / fs).toFixed(2));
+    l.el.style.display = (l.always || s >= 2.2) ? "" : "none";
   });
 }
-
+document.getElementById("md-layers").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-l]"); if (!b) return;
+  var L = b.getAttribute("data-l"); sel[L] = sel[L] ? 0 : 1; render();
+});
 
 function setupMapZoom(svg, cardEl, controlsBox, scaleBadge, onZoomCallback) {
   var baseW = 960, baseH = 470;
@@ -966,15 +484,25 @@ function setupMapZoom(svg, cardEl, controlsBox, scaleBadge, onZoomCallback) {
 }
 
 
-renderTeam();
+
+render();
 setupMapZoom(
   document.getElementById("md-team"),
   document.getElementById("md-team-card"),
   document.getElementById("md-team-controls"),
   document.getElementById("md-team-scale"),
-  applyTeamZoomScale
+  applyZoom
 );
-
+/* follow the language switch of the parent page */
+try { new MutationObserver(function(){ render(); }).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["data-lang"] }); } catch (e) {}
+/* approved updates from the alumni form (shared 15-minute cache with the site) */
+(function(){
+  var AS = String(LAB.alumniScript || "").trim(); if (!/^https:\/\/[^\s"'<>]+$/.test(AS)) return;
+  function use(d){ var m = {}; (Array.isArray(d) ? d : []).forEach(function(x){ if (x && typeof x.id === "string" && x.id) m[x.id] = x; }); E._alumniUpdates = m; render(); }
+  var hit = null; try { hit = JSON.parse(sessionStorage.getItem("etc-alumni-upd") || "null"); } catch (e) {}
+  if (hit && Date.now() - hit.t < 15 * 60e3) { use(hit.d); return; }
+  fetch(AS).then(function(r){ return r.json(); }).then(function(d){ try { sessionStorage.setItem("etc-alumni-upd", JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} use(d); }).catch(function(){});
+})();
 })();
 </script>
 <script>(function(){function s(){try{parent.postMessage({etcEmbedHeight:Math.ceil(document.body.getBoundingClientRect().height+parseFloat(getComputedStyle(document.body).marginTop||0)+parseFloat(getComputedStyle(document.body).marginBottom||0)),src:location.pathname.split("/").pop()},"*");}catch(e){}}window.addEventListener("load",s);window.addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setInterval(s,1500);})();</script></body>
