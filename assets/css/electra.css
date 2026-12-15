@@ -1,0 +1,276 @@
+/* =====================================================================
+   ETC Lab — "ElectraX-style" layer (all pages, body.electra)
+   Applied to every page (body.electra). Spec: design/ETC-ElectraX-template.md. Monochrome gallery look: off-white
+   and black surfaces, grey cards (radius 1.5rem, no shadows), very large
+   light uppercase display type (Work Sans 300), Inter body, 8rem sections.
+   Colour comes from the lab's own photographs; ETC blue is the only accent.
+   Kept from ETC: pulsing label dot, hero particles, capsule buttons with
+   arrow, cards lifting on hover (without shadow).
+   ===================================================================== */
+body.electra{
+  --ex-white:#ffffff; --ex-offwhite:#f6f6f6; --ex-card:#f1f1f1; --ex-stroke:#d4d4d4;
+  --ex-grey:#6f6c67; --ex-black:#010002; --ex-text:#333333; --ex-text-m:#444444; --ex-text-l:#666666;
+  --ex-accent:#1565c0;
+  --ex-display:"Work Sans","Arimo",Arial,sans-serif;
+  --ex-body:"Inter","Arimo",Arial,"Noto Sans JP",sans-serif;
+  --ex-ease:cubic-bezier(.22,1,.36,1);
+  --head:var(--ex-body); --body:var(--ex-body);
+  background:var(--ex-white);color:var(--ex-text);font-family:var(--ex-body);font-size:18px;line-height:1.6
+}
+html:has(body.electra){font-size:17px}
+body.electra p,body.electra li{font-size:1.1rem}
+
+body.electra .wrap{max-width:78rem;padding-left:2rem;padding-right:2rem}
+@media (max-width:479px){body.electra .wrap{padding-left:1.5rem;padding-right:1.5rem}}
+body.electra h1,body.electra h2,body.electra h3,body.electra h4{color:var(--ex-text);letter-spacing:-.005em}
+body.electra h2{font-weight:500;font-size:clamp(2rem,1.2rem + 2.4vw,3.1rem);line-height:1.2}
+body.electra h3{font-weight:600}
+body.electra p{color:var(--ex-text-m)}
+
+/* ---------- header: quiet, light ---------- */
+body.electra .topbar{background:var(--ex-black)}
+body.electra .site-head{background:hsl(0 0% 96.5%/.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+body.electra .site-head.hx-scrolled{border-bottom-color:var(--ex-stroke)}
+body.electra .site-head::after{content:none}
+body.electra .brand b{font-family:var(--ex-display);font-weight:400;letter-spacing:.08em;color:var(--ex-black)}
+body.electra .nav a{font-family:var(--ex-display);font-weight:400;font-size:1.02rem;letter-spacing:.02em;color:var(--ex-text);transition:opacity .3s,color .3s}
+body.electra .nav a:hover,body.electra .nav li.current>a{color:var(--ex-black);opacity:.65}
+body.electra .nav>ul>li>a::after{background:var(--ex-black);height:1px}
+body.electra .nav .sub{border-radius:1rem;border:1px solid var(--ex-stroke);box-shadow:none;overflow:hidden}
+body.electra .nav .cta{background:transparent;color:var(--ex-black)!important;border:1.5px solid var(--ex-stroke)}
+body.electra .nav .cta:hover{background:var(--ex-black);color:#fff!important;border-color:var(--ex-black);opacity:1}
+
+/* ---------- labels ---------- */
+body.electra .label{color:var(--ex-text-l);font-family:var(--ex-body);font-weight:500;font-size:1.08rem;letter-spacing:.04em}
+
+/* ---------- buttons: ETC capsules, ElectraX colours ---------- */
+body.electra .btn{font-family:var(--ex-display);font-weight:500;font-size:1.05rem;padding:14px 26px;background:var(--ex-black);border:1.5px solid var(--ex-black);color:#fff}
+body.electra .btn:hover{background:#fff;color:var(--ex-black);border-color:var(--ex-black)}
+body.electra .btn.line,body.electra .btn.ghost{background:transparent;border-color:var(--ex-stroke);color:var(--ex-black)}
+body.electra .btn.line:hover,body.electra .btn.ghost:hover{background:var(--ex-black);border-color:var(--ex-black);color:#fff}
+body.electra .section p a:not(.btn),body.electra .more{color:var(--ex-black);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- hero: text left, portrait flame right, plant schematic below ---------- */
+body.electra .hero{background:var(--ex-offwhite);border-bottom:0;min-height:0;overflow:hidden}
+body.electra .hero .bg-photo,body.electra .hero .hero-photo,body.electra .hero .bg-shade,body.electra .hero .bg-grid,body.electra .hero .plant,body.electra .hero .hero-logo,body.electra .hero::after{display:none}
+body.electra .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);grid-template-rows:auto auto auto auto 1fr auto;column-gap:4rem;align-items:start;padding-top:4.5rem;padding-bottom:4.5rem}
+body.electra .hero .wrap>.label{grid-column:1;grid-row:1}
+body.electra .hero h1{grid-column:1;grid-row:2}
+body.electra .hero .lead{grid-column:1;grid-row:3}
+body.electra .hero .btns{grid-column:1;grid-row:4}
+body.electra .hero .readout{grid-column:1;grid-row:5;align-self:end}
+body.electra .hero .ex-hero-img{grid-column:2;grid-row:1/span 5}
+body.electra .hero .ex-plant{grid-column:1/-1;grid-row:6}
+body.electra .hero h1{font-family:var(--ex-display);font-weight:300;text-transform:uppercase;font-size:clamp(2.8rem,1.6rem + 3.6vw,5.6rem);line-height:1.03;letter-spacing:-.01em;color:var(--ex-text);max-width:none;margin:.5rem 0 2rem}
+body.electra .hero h1 .hot{color:var(--ex-grey)}
+body.electra .hero .lead{font-size:1.3rem;line-height:1.55;color:var(--ex-text-m);max-width:38rem;margin:0 0 2rem}
+body.electra .readout{margin:2.5rem 0 0;max-width:none;border:0;border-top:1px solid var(--ex-stroke);background:transparent;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.electra .readout div{padding:16px 16px 16px 0;border-bottom:1px solid var(--ex-stroke)}
+body.electra .readout div+div{border-left:0}
+body.electra .readout small{font-family:var(--ex-body);font-size:.95rem;color:var(--ex-text-l);text-transform:none;letter-spacing:.02em}
+body.electra .readout b{font-family:var(--ex-display);font-weight:400;color:var(--ex-black);font-size:1.05rem;letter-spacing:.03em}
+/* portrait flame */
+body.electra .ex-hero-img{margin:0;border-radius:1.5rem;overflow:hidden;background:#000;position:relative;align-self:start;aspect-ratio:2/3;width:100%}
+body.electra .ex-hero-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:transform 1.6s var(--ex-ease)}
+body.electra .ex-hero-img:hover img{transform:scale(1.02)}
+body.electra .ex-hero-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1rem;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#e6e6e6;font-size:.9rem;line-height:1.4}
+/* plant schematic */
+body.electra .ex-plant{margin:4rem 0 0;background:#fff;border-radius:1.5rem;padding:2rem 2rem 1.5rem}
+body.electra .ex-plant img{display:block;width:100%;height:auto}
+body.electra .ex-plant figcaption{margin-top:1rem;color:var(--ex-grey);font-size:1rem}
+body.electra .embers{opacity:.5}
+@keyframes ex-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+body.electra .hero .wrap>.label{animation:ex-up .8s var(--ex-ease) both}
+body.electra .hero h1{animation:ex-up 1s .15s var(--ex-ease) both}
+body.electra .hero .lead{animation:ex-up .8s .4s var(--ex-ease) both}
+body.electra .hero .btns,body.electra .hero .readout{animation:ex-up .8s .55s var(--ex-ease) both}
+body.electra .ex-hero-img{animation:ex-up 1s .3s var(--ex-ease) both}
+body.electra .ex-plant{animation:ex-up 1s .8s var(--ex-ease) both}
+@media (max-width:991px){body.electra .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,18rem);column-gap:2.5rem}body.electra .readout{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  body.electra .hero .wrap{grid-template-columns:1fr;padding-top:3rem}
+  body.electra .hero .wrap>*{grid-column:1!important;grid-row:auto!important}
+  body.electra .ex-hero-img{margin:2.5rem auto 0;max-width:24rem}
+  body.electra .ex-plant{margin-top:2rem;padding:1rem;border-radius:1rem}
+}
+
+/* ---------- stats: plain large light numbers, hairline dividers ---------- */
+body.electra .hx-stats{background:var(--ex-white)}
+body.electra .hx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4rem 0}
+body.electra .hx-stat{display:block;padding:0 1.5rem 0 0;text-decoration:none;border-left:1px solid var(--ex-stroke);padding-left:1.5rem}
+body.electra .hx-stat:first-child{border-left:0;padding-left:0}
+body.electra .hx-stat b{display:block;font-family:var(--ex-display);font-weight:300;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1;color:var(--ex-black);font-variant-numeric:tabular-nums}
+body.electra .hx-stat span{display:block;margin-top:.75rem;color:var(--ex-text-l);font-size:1.1rem}
+body.electra .hx-stat:hover b{color:var(--ex-accent)}
+@media (max-width:860px){body.electra .hx-grid{grid-template-columns:1fr 1fr;row-gap:2rem}body.electra .hx-stat:nth-child(3){border-left:0;padding-left:0}}
+
+/* ---------- sections ---------- */
+body.electra .section{padding:7rem 0;background:var(--ex-white)}
+body.electra .section.paper{background:var(--ex-white)}
+body.electra .wm::before,body.electra .wm::after{display:none!important}
+@media (max-width:991px){body.electra .section{padding:6rem 0}}
+body.electra .sec-head{display:block;border-top:0;padding-top:0;max-width:44rem;margin-bottom:3.5rem}
+body.electra .sec-head .label{display:flex;align-items:center;gap:9px;margin-bottom:.5rem}
+body.electra .sec-head .label::before{display:none}
+body.electra .sec-head .label::after{margin-top:0;order:-1}
+body.electra .sec-head .label{color:var(--ex-text-l)}
+body.electra .sec-head[style]{max-width:none}
+body.electra .sec-head .lead{font-size:1.25rem;color:var(--ex-text-m)}
+body.electra .sec-head>*{grid-column:auto!important}
+
+/* ---------- sectors: grey cards, one black ---------- */
+body.electra .sectors{border-top:0;gap:1.25rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.electra .sectors div,body.electra .sectors div:not(:nth-child(3n+1)),body.electra .sectors div:nth-child(even){background:var(--ex-card);border:0;border-radius:1.5rem;padding:2rem;display:block;transition:transform .5s var(--ex-ease),background .3s}
+body.electra .sectors div:hover{transform:translateY(-6px)}
+body.electra .sectors div:nth-child(4){background:var(--ex-black)}
+body.electra .sectors div:nth-child(4) b{color:#fff}
+body.electra .sectors div:nth-child(4) span{color:#bdbdbd}
+body.electra .sectors div:nth-child(4) svg{stroke:#fff}
+body.electra .sectors svg{display:block;width:36px;height:36px;stroke:var(--ex-black);margin:0 0 2.5rem;stroke-width:1.4}
+body.electra .sectors b{display:block;font-size:1.4rem;font-weight:600;color:var(--ex-black);margin-bottom:.4rem}
+body.electra .sectors span{font-size:1.1rem;color:var(--ex-text-m)}
+@media (max-width:860px){body.electra .sectors{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){body.electra .sectors{grid-template-columns:1fr}}
+
+/* ---------- statement section (photo band) ---------- */
+body.electra .photo-band{min-height:36vw;background-color:var(--ex-black);filter:none;align-items:center}
+body.electra .photo-band::before{background:linear-gradient(0deg,rgba(1,0,2,.82),rgba(1,0,2,.55));}
+body.electra .photo-band .wrap{padding-top:6rem;padding-bottom:6rem}
+body.electra .photo-band p{font-family:var(--ex-body);font-weight:300;font-size:calc(1vh + 1.9rem);line-height:1.25;max-width:64rem;color:#e9e9e9;letter-spacing:.005em}
+body.electra .photo-band small{margin-top:2rem;color:#9a9a9a}
+@media (max-width:767px){body.electra .photo-band p{font-size:calc(3.5vw + 1rem)}}
+
+/* ---------- who we are ---------- */
+body.electra .split{gap:4rem;align-items:center}
+body.electra .fig{background:var(--ex-card);border:0;box-shadow:none;border-radius:1.5rem;padding:1.25rem}
+body.electra .fig img{border-radius:1rem}
+body.electra .fig figcaption{font-family:var(--ex-body);font-size:.95rem;color:var(--ex-grey);padding:.9rem .25rem 0;background:none}
+
+/* ---------- research themes: dark photo cards ---------- */
+body.electra .theme{background:var(--ex-card);border:0;border-radius:1.5rem;box-shadow:none;overflow:hidden}
+body.electra .theme:hover{transform:translateY(-6px);box-shadow:none}
+body.electra .theme .ph{height:220px;border-radius:1rem;margin:.75rem .75rem 0}
+body.electra .theme:hover .ph{transform:scale(1.03)}
+body.electra .theme .no{left:.75rem;top:.75rem;background:rgba(255,255,255,.9);color:var(--ex-black);border-radius:999px;font-family:var(--ex-body);font-weight:500;font-size:.75rem;padding:4px 11px}
+body.electra .theme .body{padding:1.25rem 1.5rem 1.5rem}
+body.electra .theme .focus{font-family:var(--ex-body);font-size:.9rem;color:var(--ex-text-l);text-transform:none;letter-spacing:.02em}
+body.electra .theme h3{font-size:1.4rem;line-height:1.3}
+body.electra .theme p{font-size:1.05rem}
+body.electra .theme.comb,body.electra .theme.loop,body.electra .theme.ccus,body.electra .theme.power{border-top:0}
+
+/* ---------- collaboration embed ---------- */
+body.electra .embed{border:0;border-radius:1.5rem;background:var(--ex-card);box-shadow:none}
+
+/* ---------- how we work: feature list ---------- */
+body.electra .pipeline{border-top:0;gap:0 1.5rem;counter-reset:ex;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+body.electra .pipeline li,body.electra .pipeline li:first-child{counter-increment:ex;background:transparent;border:0!important;border-top:1px solid var(--ex-stroke)!important;border-radius:0;padding:1.5rem 1.5rem 2rem 0}
+body.electra .pipeline li::before{content:counter(ex,decimal-leading-zero);display:block;font-family:var(--ex-display);font-weight:300;font-size:2rem;color:var(--ex-grey);margin-bottom:.75rem}
+body.electra .pipeline li::after{display:none}
+body.electra .pipeline b{font-size:1.3rem;color:var(--ex-black)}
+
+
+/* ---------- news: photo cards, dotted date line ---------- */
+body.electra .news-item{background:var(--ex-card);border:0;border-radius:1.5rem;box-shadow:none;padding:1.25rem 1.25rem 1.75rem;transition:transform .5s var(--ex-ease)}
+body.electra .news-item:hover{transform:translateY(-6px);box-shadow:none}
+body.electra .news-item .news-pics img,body.electra .news-item .news-pics a{border-radius:1rem}
+body.electra .news-item .date{display:flex;align-items:center;gap:.5rem;font-family:var(--ex-body);font-weight:400;font-size:.95rem;color:var(--ex-grey);text-transform:none;letter-spacing:0}
+body.electra .news-item .sep{font-size:0;display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ex-stroke)}
+body.electra .news-item .kind{text-transform:capitalize}
+body.electra .news-item h3{font-weight:500;font-size:1.6rem}
+
+/* ---------- CTA: black section with flame photo ---------- */
+body.electra .band{background:var(--ex-black) url("../img/research/flame-nh3-portrait.jpg") right 8% center/auto 100% no-repeat;border-radius:1.5rem;padding:9rem 4rem 4rem;min-height:30rem;display:flex;align-items:flex-end;position:relative;overflow:hidden;box-shadow:none}
+body.electra .band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,0,2,.95) 0%,rgba(1,0,2,.8) 50%,rgba(1,0,2,0) 75%)}
+body.electra .band>*{position:relative}
+body.electra .band h2{color:#fff;font-weight:300;font-size:clamp(2rem,4vw,3.25rem);line-height:1.1}
+body.electra .band p{color:#c9c9c9}
+body.electra .band .btn{background:#fff;color:var(--ex-black);border-color:#fff}
+body.electra .band .btn:hover{background:transparent;color:#fff}
+body.electra .band .btn.line,body.electra .band .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+body.electra .band .btn.line:hover,body.electra .band .btn.ghost:hover{background:#fff;color:var(--ex-black)}
+@media (max-width:640px){body.electra .band{padding:6rem 1.5rem 2rem}}
+
+/* ---------- recruit strip ---------- */
+body.electra .recruit-bar{background:var(--ex-black);color:#fff}
+body.electra .recruit-bar span{color:#e6e6e6}
+body.electra .recruit-bar:hover{background:#222}
+
+/* ---------- footer: white ---------- */
+body.electra .site-foot{background:var(--ex-white);color:var(--ex-text-m);font-size:1rem;border-top:1px solid var(--ex-stroke);padding-top:5.75rem}
+body.electra .site-foot .brand b{color:var(--ex-black)}
+body.electra .site-foot .brand small{color:var(--ex-text-l)}
+body.electra .site-foot h4{color:var(--ex-black);font-family:var(--ex-body);font-weight:500;font-size:1.1rem}
+body.electra .site-foot a{color:var(--ex-text)}
+body.electra .site-foot a:hover{color:var(--ex-black);opacity:.6;text-decoration:none}
+body.electra .site-foot .bottom{border-top-color:var(--ex-stroke);color:var(--ex-text-l);font-family:var(--ex-body)}
+
+/* ---------- scroll reveal (helix.js adds .hx-fade/.hx-in) ---------- */
+body.electra .hx-fade{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ex-ease) var(--d,0s),transform .8s var(--ex-ease) var(--d,0s)}
+body.electra .hx-fade.hx-in{opacity:1;transform:none}
+body.electra .hx-fade.hx-in:hover{transition-delay:0s}
+body.electra .sectors .hx-in:hover,body.electra .theme.hx-in:hover,body.electra .news-item.hx-in:hover{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){body.electra .hx-fade{opacity:1;transform:none}body.electra .ex-hero-img img{transform:none}}
+
+
+/* =====================================================================
+   Inner pages
+   ===================================================================== */
+body.electra hr.thermal{display:none}
+/* page hero: off-white, large light uppercase title, photo in a rounded card on the right */
+body.electra .page-hero{background:var(--ex-offwhite);border-bottom:0;min-height:25rem}
+body.electra .page-hero::after,body.electra .page-hero .ph-shade,body.electra .page-hero .bg-grid,body.electra .page-hero .code{display:none}
+body.electra .page-hero .ph-photo{top:2.5rem;bottom:2.5rem;right:max(2rem,calc((100% - 78rem)/2 + 2rem));width:min(36%,30rem);border-radius:1.5rem;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;background-color:var(--ex-black);animation:ex-up 1s .3s var(--ex-ease) both}
+body.electra .page-hero .wrap{position:relative;z-index:1;padding-top:5rem;padding-bottom:5rem}
+body.electra .page-hero h1{font-family:var(--ex-display);font-weight:300;text-transform:uppercase;font-size:clamp(2.3rem,1.3rem + 2.6vw,3.8rem);line-height:1.05;letter-spacing:-.01em;color:var(--ex-text);max-width:min(44rem,56%);margin:.25rem 0 1.25rem;animation:ex-up 1s .1s var(--ex-ease) both}
+body.electra .page-hero p{font-size:1.25rem;line-height:1.55;color:var(--ex-text-m);max-width:min(36rem,54%);animation:ex-up .8s .3s var(--ex-ease) both}
+body.electra .crumbs{font-family:var(--ex-body);font-size:.95rem;letter-spacing:.02em;text-transform:none;color:var(--ex-text-l);margin-bottom:1rem;animation:ex-up .8s var(--ex-ease) both}
+body.electra .crumbs a{color:var(--ex-black);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  body.electra .page-hero{display:flex;flex-direction:column;min-height:0}
+  body.electra .page-hero .wrap{order:1;padding-top:3rem;padding-bottom:1.5rem}
+  body.electra .page-hero h1,body.electra .page-hero p{max-width:none}
+  body.electra .page-hero .ph-photo{order:2;display:block;position:relative;inset:auto;width:auto;height:14rem;margin:0 1.5rem 2.5rem;border-radius:1rem}
+}
+
+/* cards: grey, rounded, no shadow, small lift */
+body.electra .panel,body.electra .person,body.electra .alum,body.electra .eq{background:var(--ex-card);border:0;border-radius:1.5rem;box-shadow:none;overflow:hidden}
+body.electra .panel{padding:1.75rem}
+body.electra a.panel:hover,body.electra .panel.hov:hover,body.electra .person:hover,body.electra .alum:hover,body.electra .eq:hover{transform:translateY(-6px);box-shadow:none;border-color:transparent}
+body.electra .panel h3,body.electra .eq h3{font-size:1.3rem}
+body.electra .person .photo,body.electra .alum img,body.electra .alum .av{border-radius:1rem}
+body.electra .eq img{border-radius:1rem}
+body.electra .subs>*{border-top-color:var(--ex-stroke)}
+
+/* figures in grids */
+body.electra .figs .fig img{background:#fff}
+body.electra .figs .fig.dark img{background:#000}
+body.electra .fig.dark{background:var(--ex-black)}
+body.electra .fig.dark figcaption{color:#bdbdbd}
+
+/* chips, tags, notes, lists */
+body.electra .chip{border-radius:999px;background:#fff;border:1.5px solid var(--ex-stroke);color:var(--ex-text);padding:6px 15px;font-family:var(--ex-body);font-size:.95rem}
+body.electra button.chip:hover{border-color:var(--ex-black)}
+body.electra button.chip[aria-pressed="true"]{background:var(--ex-black);border-color:var(--ex-black);color:#fff}
+body.electra .tag{border-radius:6px;padding:3px 9px;line-height:1.35;font-family:var(--ex-body);font-weight:600}
+body.electra .note,body.electra .note.info{background:var(--ex-card);border-left:0;border-radius:1rem;color:var(--ex-text);padding:1.25rem 1.5rem}
+body.electra .checks li::before{background:var(--ex-black);height:1.5px}
+body.electra .tl{border-left-color:var(--ex-stroke)}
+body.electra .tl li::before{background:var(--ex-black);border-radius:50%;width:9px;height:9px;left:-5.5px}
+body.electra .tl .when{font-family:var(--ex-body);color:var(--ex-text-l);font-weight:500}
+body.electra .af-steps li::before{color:var(--ex-black)}
+
+/* tables: hairlines only */
+body.electra table{border-collapse:collapse;border:0;background:transparent;box-shadow:none}
+body.electra th{background:transparent;color:var(--ex-black);font-family:var(--ex-body);font-weight:600;font-size:.95rem;border-bottom:1.5px solid var(--ex-black)}
+body.electra td{border-bottom:1px solid var(--ex-stroke)}
+body.electra tbody tr:hover td{background:var(--ex-offwhite)}
+
+/* form fields */
+body.electra input:not([type=checkbox]):not([type=radio]),body.electra select,body.electra textarea{border-radius:.75rem;border:1.5px solid var(--ex-stroke);background:#fff;font-size:1rem;padding:11px 13px}
+body.electra input:focus,body.electra select:focus,body.electra textarea:focus{outline:2px solid rgba(1,0,2,.12);border-color:var(--ex-black)}
+
+/* profile link buttons (PI, people) */
+body.electra .links a{border-radius:999px;border:1.5px solid var(--ex-stroke);background:#fff;color:var(--ex-black);font-family:var(--ex-body);font-size:.9rem;padding:7px 15px}
+body.electra .links a.primary{background:var(--ex-black);border-color:var(--ex-black);color:#fff}
+body.electra .links a:hover{border-color:var(--ex-black);color:var(--ex-black)}
+body.electra .links a.primary:hover{background:#fff;color:var(--ex-black)}

@@ -144,7 +144,7 @@
       var imgs = [].concat(n.img || []);
       var many = imgs.length > 2;
       var pics = imgs.length ? '<div class="news-pics">' + imgs.map(function (s) { return '<a href="' + esc(s) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(s) + '" alt="' + esc(tr(n.title)) + '"></a>'; }).join("") + "</div>" : "";
-      return '<article class="news-item ' + esc(n.kind) + (imgs.length ? " has-pics" : "") + (many ? " many-pics" : "") + '">' + pics + '<div class="date">' + fmt(n.date) + " · " + esc(n.kind) + "</div><h3>" + esc(tr(n.title)) + "</h3><p>" + esc(tr(n.text)) + "</p>" + (n.link ? '<a class="more" href="' + esc(n.link) + '">' + esc(u("explore")) + " →</a>" : "") + "</article>";
+      return '<article class="news-item ' + esc(n.kind) + (imgs.length ? " has-pics" : "") + (many ? " many-pics" : "") + '">' + pics + '<div class="date"><span class="d">' + fmt(n.date) + '</span><span class="sep"> · </span><span class="kind">' + esc(n.kind) + "</span></div><h3>" + esc(tr(n.title)) + "</h3><p>" + esc(tr(n.text)) + "</p>" + (n.link ? '<a class="more" href="' + esc(n.link) + '">' + esc(u("explore")) + " →</a>" : "") + "</article>";
     }).join("");
   };
 

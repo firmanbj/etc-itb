@@ -11,9 +11,9 @@
 <meta property="og:image" content="assets/img/team-2026.jpg">
 <link rel="icon" href="assets/img/logo-etc.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/theme.css"><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/electra.css">
 </head>
-<body data-page="index.html">
+<body data-page="index.html" class="electra">
 <main id="main">
 <section class="hero">
   <div class="bg-photo"></div><div class="hero-photo" aria-hidden="true"></div><div class="bg-shade"></div><div class="bg-grid"></div>
@@ -30,8 +30,11 @@
       <div><small><span data-l="en">Targets</span><span data-l="id">Target</span><span data-l="ja">目標</span></small><b>LOW-NOx · CO₂→CaCO₃</b></div>
       <div><small><span data-l="en">Scale</span><span data-l="id">Skala</span><span data-l="ja">スケール</span></small><b>FLAME → PLANT</b></div>
     </div>
+  <figure class="ex-hero-img"><img src="assets/img/research/flame-nh3-portrait.jpg" alt="Swirl-stabilised NH3/H2 flame in the ETC Lab burner" width="1000" height="1500"><figcaption><span data-l="en">NH₃/H₂ swirl flame, X<sub>NH₃</sub> = 0.9, φ = 1.0, Re = 10,000</span><span data-l="id">Nyala swirl NH₃/H₂, X<sub>NH₃</sub> = 0,9, φ = 1,0, Re = 10.000</span><span data-l="ja">NH₃/H₂旋回火炎（X<sub>NH₃</sub> = 0.9、φ = 1.0、Re = 10,000）</span></figcaption></figure>
+  <figure class="ex-plant"><img src="assets/img/hero-plant-light.svg" alt="Schematic of a thermal power plant: fuels, boiler, steam turbine, generator and grid, with gas turbine, engine and CO2 mineralization" width="1200" height="560"><figcaption><span data-l="en">From flame to plant: the fuels we study, the units they run in, and where the CO₂ goes</span><span data-l="id">Dari nyala hingga pembangkit: bahan bakar yang kami teliti, unit tempatnya dibakar, dan ke mana CO₂ berakhir</span><span data-l="ja">火炎からプラントへ：研究対象の燃料、それを使う設備、そしてCO₂の行き先</span></figcaption></figure>
   </div>
 </section>
+<section class="hx-stats" aria-label="Lab in numbers"><div class="wrap" id="hx-stats"></div></section>
 <div data-render="recruit"></div>
 
 <section class="section bp wm wm-turbine">
@@ -106,5 +109,6 @@
 <script src="assets/js/data-lab.js"></script>
 <script src="assets/js/data-records.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/helix.js"></script>
 </body>
 </html>

@@ -1,0 +1,199 @@
+/* =====================================================================
+   ETC Lab — "Helix" trial layer (home page only, scoped to body.helix)
+   Based on the Helix academic-lab template: dark gradient hero, stats row
+   with mono counters, soft-shadow rounded cards, coloured news badges,
+   gradient call-to-action. ETC blue replaces Helix teal as the primary.
+   Kept from the ETC design: Arimo headings, pulsing label dot, hero
+   particles, capsule buttons with arrow, cards lifting on hover.
+   ===================================================================== */
+body.helix{
+  /* Helix tokens, primary = ETC blue (switch --hx-p to #29a69a / --hx-p2 to #178f84 for Helix teal) */
+  --hx-p:#1565c0; --hx-p2:#d7e7ff; --hx-p50:#ffffff;
+  --hx-s900:#0f172a; --hx-s800:#1e293b; --hx-s700:#334155; --hx-s500:#64748b; --hx-s200:#e2e8f0; --hx-s50:#f8fafc;
+  --hx-r:.75rem;
+  --hx-sh:0 4px 6px -1px hsl(222 47% 11%/.07),0 2px 4px -2px hsl(222 47% 11%/.05);
+  --hx-sh-h:0 20px 25px -5px hsl(222 47% 11%/.08),0 8px 10px -6px hsl(222 47% 11%/.06);
+  --hx-sh-e:0 25px 50px -12px hsl(222 47% 11%/.15);
+  --hx-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --hx-ease:cubic-bezier(.22,1,.36,1);
+  background:#fff;color:var(--hx-s700)
+}
+body.helix .wrap{max-width:1280px}
+body.helix h1,body.helix h2,body.helix h3{color:var(--hx-s900)}
+
+/* ---------- header: glass bar, animated underline ---------- */
+body.helix .site-head{background:hsl(0 0% 100%/.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--hx-s200);transition:box-shadow .3s}
+body.helix .site-head::after{content:none}
+body.helix .site-head.hx-scrolled{box-shadow:var(--hx-sh)}
+body.helix .topbar{background:var(--hx-s900)}
+body.helix .nav a{color:var(--hx-s700)}
+body.helix .nav a:hover,body.helix .nav li.current>a{color:var(--hx-p)}
+body.helix .nav>ul>li>a::after{background:var(--hx-p);border-radius:2px}
+body.helix .nav .sub{border-radius:var(--hx-r);border:1px solid var(--hx-s200);box-shadow:var(--hx-sh-e);overflow:hidden}
+body.helix .nav .cta{background:var(--hx-p)}
+body.helix .nav .cta:hover{background:var(--hx-p2)}
+
+/* ---------- labels: small pill with the pulsing dot ---------- */
+body.helix .label{color:var(--hx-p)}
+
+/* ---------- hero: light gradient, picture in full contrast, staggered entrance, particles kept ---------- */
+body.helix .hero{background:linear-gradient(135deg,#f8fafc 0%,#eaf1fa 50%,#d6e6f7 100%);border-bottom:1px solid var(--hx-s200);min-height:620px;overflow:hidden}
+body.helix .hero .bg-shade{background:linear-gradient(90deg,#f8fafc 0%,hsl(210 40% 98%/.94) 36%,hsl(210 40% 98%/.35) 60%,transparent 78%)}
+body.helix .hero .hero-photo{opacity:.55;filter:saturate(1.1) contrast(1.15)}
+body.helix .hero .plant{filter:contrast(1.25) saturate(1.2);opacity:1}
+body.helix .hero .hero-logo{filter:drop-shadow(0 4px 12px hsl(215 50% 30%/.2))}
+body.helix .hero .label{color:var(--hx-p);background:#fff;border:1px solid var(--hx-s200);border-radius:999px;padding:6px 14px 6px 12px;width:max-content;max-width:100%;box-shadow:var(--hx-sh)}
+body.helix .hero h1{color:var(--hx-s900);letter-spacing:-.01em}
+body.helix .hero h1 .hot{color:var(--hx-p)}
+body.helix .hero .lead{color:var(--hx-s700)}
+body.helix .hero .btn{background:var(--hx-p);border-color:var(--hx-p);color:#fff}
+body.helix .hero .btn:hover{background:var(--hx-p2);border-color:var(--hx-p2);color:#fff}
+body.helix .hero .btn.line{background:#fff;border-color:var(--hx-s900);color:var(--hx-s900)}
+body.helix .hero .btn.line:hover{background:var(--hx-s900);border-color:var(--hx-s900);color:#fff}
+body.helix .readout{border:1px solid var(--hx-s200);border-radius:var(--hx-r);background:hsl(0 0% 100%/.85);backdrop-filter:blur(4px);box-shadow:var(--hx-sh);overflow:hidden}
+body.helix .readout div+div{border-left-color:var(--hx-s200)}
+body.helix .readout small{color:var(--hx-s500);font-family:var(--hx-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+body.helix .readout b{color:var(--hx-s900);font-family:var(--hx-mono);font-size:.82rem;font-weight:500}
+@media (max-width:640px){body.helix .readout div:nth-child(n+3){border-top-color:var(--hx-s200)}}
+@keyframes hx-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+body.helix .hero .wrap>.label{animation:hx-up .6s var(--hx-ease) both}
+body.helix .hero h1{animation:hx-up .6s .2s var(--hx-ease) both}
+body.helix .hero .lead{animation:hx-up .6s .4s var(--hx-ease) both}
+body.helix .hero .btns{animation:hx-up .6s .6s var(--hx-ease) both}
+body.helix .hero .readout{animation:hx-up .6s .8s var(--hx-ease) both}
+
+/* ---------- stats row ---------- */
+body.helix .hx-stats{background:#fff;border-bottom:1px solid var(--hx-s200);position:relative;z-index:3}
+body.helix .hx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:-44px;padding-bottom:40px}
+body.helix .hx-stat{display:block;background:#fff;border:1px solid var(--hx-s200);border-radius:var(--hx-r);box-shadow:var(--hx-sh-e);padding:22px 22px 18px;text-decoration:none;transition:transform .35s var(--hx-ease),box-shadow .35s var(--hx-ease),border-color .35s}
+body.helix .hx-stat:hover{transform:translateY(-6px);box-shadow:0 30px 55px -14px hsl(215 70% 30%/.28);border-color:#bcd3ee}
+body.helix .hx-stat b{display:block;font-family:var(--hx-mono);font-size:clamp(2rem,3.6vw,2.7rem);font-weight:700;line-height:1;color:var(--hx-p);font-variant-numeric:tabular-nums}
+body.helix .hx-stat span{display:block;margin-top:10px;font-size:.92rem;color:var(--hx-s500);font-weight:600}
+@media (max-width:860px){body.helix .hx-grid{grid-template-columns:1fr 1fr;gap:14px}}
+
+/* ---------- sections: Helix rhythm, white / slate-50 ---------- */
+body.helix .section{padding:80px 0}
+body.helix .section.paper,body.helix .section.white+.section.paper{background:var(--hx-s50)}
+body.helix .section.white{background:#fff}
+body.helix .section.bp{background:#fff}
+body.helix .wm::before,body.helix .wm::after{opacity:.5}
+body.helix .sec-head{border-top:0;padding-top:0}
+body.helix .sec-head>.label{color:var(--hx-p)}
+body.helix .sec-head .label::before{color:var(--hx-s200);font-family:var(--hx-mono);font-weight:700}
+body.helix .sec-head h2{letter-spacing:-.01em}
+body.helix .sec-head .lead,body.helix .section p{color:var(--hx-s500)}
+@media (max-width:640px){body.helix .section{padding:60px 0}}
+
+/* ---------- sectors: soft cards ---------- */
+body.helix .sectors{border-top:0;gap:18px}
+body.helix .sectors div,body.helix .sectors div:not(:nth-child(3n+1)),body.helix .sectors div:nth-child(even){background:#fff;border:1px solid var(--hx-s200);border-radius:var(--hx-r);box-shadow:var(--hx-sh);padding:20px;transition:transform .35s var(--hx-ease),box-shadow .35s var(--hx-ease)}
+body.helix .sectors div:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--hx-sh-h)}
+body.helix .sectors svg{stroke:var(--hx-p);background:var(--hx-p50);border-radius:10px;padding:6px;width:40px;height:40px}
+body.helix .sectors div{grid-template-columns:44px minmax(0,1fr)}
+body.helix .sectors b{color:var(--hx-s900)}
+
+/* ---------- photo band ---------- */
+body.helix .photo-band::before{background:linear-gradient(90deg,hsl(217 33% 17%/.9),hsl(215 70% 25%/.55))}
+
+/* ---------- figure ---------- */
+body.helix .fig img{border-radius:var(--hx-r);box-shadow:var(--hx-sh-e)}
+body.helix .fig{background:none;border:0;box-shadow:none;padding:0}
+body.helix .fig figcaption{background:none;padding:10px 0 0;font-family:var(--hx-mono);font-size:.74rem;color:var(--hx-s500)}
+
+/* ---------- research theme cards ---------- */
+body.helix .theme{border:1px solid var(--hx-s200);border-radius:var(--hx-r);box-shadow:var(--hx-sh)}
+body.helix .theme:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--hx-sh-h)}
+body.helix .theme .ph{height:180px}
+body.helix .theme .no{left:12px;top:12px;border-radius:999px;font-family:var(--hx-mono);font-size:.7rem;padding:4px 10px;box-shadow:var(--hx-sh)}
+body.helix .theme.comb{border-top:3px solid var(--a-comb)}body.helix .theme.loop{border-top:3px solid var(--a-loop)}
+body.helix .theme.ccus{border-top:3px solid var(--a-ccus)}body.helix .theme.power{border-top:3px solid var(--a-power)}
+body.helix .theme .focus{font-family:var(--hx-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--hx-s500)}
+
+/* ---------- collaboration embed ---------- */
+body.helix .embed{border:1px solid var(--hx-s200);border-radius:var(--hx-r);box-shadow:var(--hx-sh);background:#fff}
+
+/* ---------- pipeline: numbered steps ---------- */
+body.helix .pipeline{border-top:0;gap:14px;counter-reset:hx}
+body.helix .pipeline li,body.helix .pipeline li:first-child{counter-increment:hx;background:#fff;border:1px solid var(--hx-s200)!important;border-radius:var(--hx-r);box-shadow:var(--hx-sh);padding:18px 16px 16px;transition:transform .35s var(--hx-ease),box-shadow .35s var(--hx-ease)}
+body.helix .pipeline li:hover{transform:translateY(-6px);box-shadow:var(--hx-sh-h)}
+body.helix .pipeline li::before{content:"0" counter(hx);display:block;font-family:var(--hx-mono);font-size:.8rem;font-weight:700;color:var(--hx-p);margin-bottom:6px}
+body.helix .pipeline li::after{display:none}
+
+/* ---------- news: coloured left border + category badge ---------- */
+body.helix .news-item{border:1px solid var(--hx-s200);border-left:4px solid var(--hx-k,var(--hx-p));border-radius:var(--hx-r);box-shadow:var(--hx-sh);padding:20px 22px}
+body.helix .news-item:hover{transform:translateY(-6px);box-shadow:var(--hx-sh-h)}
+body.helix .news-item .date{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--hx-s500);font-family:var(--hx-mono);font-weight:500;font-size:.76rem}
+body.helix .news-item .sep{display:none}
+body.helix .news-item .kind{order:-1;font-family:var(--body);font-size:.72rem;font-weight:700;text-transform:capitalize;letter-spacing:.02em;border-radius:999px;padding:2px 10px;color:var(--hx-k,var(--hx-p));background:var(--hx-kb,var(--hx-p50))}
+body.helix .news-item.news{--hx-k:#0f766e;--hx-kb:#ccfbf1}
+body.helix .news-item.award{--hx-k:#047857;--hx-kb:#d1fae5}
+body.helix .news-item.event{--hx-k:#7e22ce;--hx-kb:#f3e8ff}
+body.helix .news-item.grant{--hx-k:#1d4ed8;--hx-kb:#dbeafe}
+body.helix .news-item.recruit{--hx-k:#b45309;--hx-kb:#fef3c7}
+body.helix .news-item.alumni{--hx-k:#be185d;--hx-kb:#fce7f3}
+body.helix .news-item .news-pics img{border-radius:8px}
+
+/* ---------- call to action: gradient block ---------- */
+body.helix .band{background:linear-gradient(135deg,var(--hx-p) 0%,var(--hx-p2) 100%);border-radius:1rem;padding:64px;box-shadow:var(--hx-sh-e);position:relative;overflow:hidden}
+body.helix .band::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,hsl(0 0% 100%/.14),transparent 70%);pointer-events:none}
+body.helix .band p{color:#dbe7f6}
+body.helix .band .btn{color:var(--hx-p2)}
+@media (max-width:640px){body.helix .band{padding:40px 24px}}
+
+/* ---------- scroll fade-up with stagger (helix.js) ---------- */
+body.helix .hx-fade{opacity:0;transform:translateY(20px);transition:opacity .6s var(--hx-ease) var(--d,0s),transform .6s var(--hx-ease) var(--d,0s),box-shadow .35s var(--hx-ease)}
+body.helix .hx-fade.hx-in{opacity:1;transform:none}
+body.helix .hx-fade.hx-in:hover{transition-delay:0s}
+body.helix .sectors .hx-in:hover,body.helix .theme.hx-in:hover{transform:translateY(-6px) scale(1.02)}
+body.helix .hx-stat.hx-in:hover,body.helix .pipeline .hx-in:hover,body.helix .news-item.hx-in:hover{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){body.helix .hx-fade{opacity:1;transform:none}}
+/* section numbers off: Helix uses a plain label + heading */
+body.helix .sec-head .label::before{display:none}
+body.helix .embed{border:0;box-shadow:none;background:transparent}
+body.helix .band h2{color:#fff}
+body.helix .band .btn.line,body.helix .band .btn.ghost{color:#fff;border-color:hsl(0 0% 100%/.7)}
+body.helix .band .btn.line:hover,body.helix .band .btn.ghost:hover{color:var(--hx-p2);background:#fff}
+/* ---------- footer: light ---------- */
+body.helix .site-foot{background:var(--hx-s50);color:var(--hx-s500);border-top:1px solid var(--hx-s200)}
+body.helix .site-foot .brand b{color:var(--hx-s900)}
+body.helix .site-foot .brand small{color:var(--hx-s500)}
+body.helix .site-foot h4{color:var(--hx-s900)}
+body.helix .site-foot a{color:var(--hx-s700)}
+body.helix .site-foot a:hover{color:var(--hx-p)}
+body.helix .site-foot .bottom{border-top-color:var(--hx-s200);color:var(--hx-s500)}
+
+/* =====================================================================
+   Inner pages
+   ===================================================================== */
+/* page hero: same light gradient as the home hero, photo with a soft edge */
+body.helix .page-hero{background:linear-gradient(135deg,#f8fafc 0%,#eaf1fa 55%,#d6e6f7 100%);border-bottom:1px solid var(--hx-s200)}
+body.helix .page-hero .ph-photo{width:44%;filter:saturate(1.05) contrast(1.08);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+body.helix .page-hero .wrap{padding-top:64px;padding-bottom:60px}
+body.helix .page-hero h1{color:var(--hx-s900);letter-spacing:-.01em;animation:hx-up .6s .1s var(--hx-ease) both}
+body.helix .page-hero p{color:var(--hx-s700);animation:hx-up .6s .25s var(--hx-ease) both}
+body.helix .page-hero .crumbs{font-family:var(--hx-mono);font-size:.76rem;animation:hx-up .6s var(--hx-ease) both}
+body.helix .page-hero .crumbs a{color:var(--hx-p)}
+@media (max-width:760px){body.helix .page-hero .wrap{padding-top:44px;padding-bottom:40px}}
+
+/* cards */
+body.helix .panel,body.helix .person,body.helix .alum,body.helix .eq{border:1px solid var(--hx-s200);border-radius:var(--hx-r);box-shadow:var(--hx-sh);overflow:hidden}
+body.helix a.panel:hover,body.helix .panel.hov:hover,body.helix .person:hover,body.helix .alum:hover,body.helix .eq:hover{transform:translateY(-6px);box-shadow:var(--hx-sh-h);border-color:var(--hx-s200)}
+body.helix .person .photo{border-radius:10px}
+body.helix .alum img,body.helix .alum .av{border-radius:10px}
+body.helix .fig img{border-radius:var(--hx-r)}
+
+/* chips, tags, notes */
+body.helix .chip{border-radius:999px;border-color:var(--hx-s200);padding:5px 13px}
+body.helix button.chip:hover{border-color:var(--hx-p);color:var(--hx-p)}
+body.helix button.chip[aria-pressed="true"]{background:var(--hx-p);border-color:var(--hx-p);color:#fff}
+body.helix .tag{border-radius:6px;padding:3px 8px;line-height:1.35}
+body.helix .note{border-radius:var(--hx-r);border-left-width:4px}
+
+/* tables */
+body.helix table{border-collapse:separate;border-spacing:0;border:1px solid var(--hx-s200);border-radius:var(--hx-r);overflow:hidden;box-shadow:var(--hx-sh);background:#fff}
+body.helix th{background:var(--hx-s50);color:var(--hx-s900);border-bottom:1px solid var(--hx-s200)}
+body.helix tbody tr:hover td{background:var(--hx-p50)}
+
+/* form fields */
+body.helix input:not([type=checkbox]):not([type=radio]),body.helix select,body.helix textarea{border-radius:10px;border-color:var(--hx-s200)}
+body.helix input:focus,body.helix select:focus,body.helix textarea:focus{outline:2px solid hsl(212 80% 42%/.25);border-color:var(--hx-p)}
